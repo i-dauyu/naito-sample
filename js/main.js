@@ -80,11 +80,13 @@
   const bigMenu = $(".big-menu");
   const setMenu = open => {
     const cls = isA() ? "bigmenu-open" : "menu-open";
-    if (open && isA()) {
-      // 大きなメニューは、ボタンの真ん中から円が広がるように開く
+    if (open) {
+      // メニューは、ボタンの真ん中から円が広がるように開く（スマホ用メニューも同じ）
       const r = menuBtn.getBoundingClientRect();
-      bigMenu.style.setProperty("--mx", r.left + r.width / 2 + "px");
-      bigMenu.style.setProperty("--my", r.top + r.height / 2 + "px");
+      [bigMenu, $(".sp-menu")].forEach(m => {
+        m.style.setProperty("--mx", r.left + r.width / 2 + "px");
+        m.style.setProperty("--my", r.top + r.height / 2 + "px");
+      });
     }
     document.body.classList.remove("menu-open", "bigmenu-open");
     if (open) document.body.classList.add(cls);
