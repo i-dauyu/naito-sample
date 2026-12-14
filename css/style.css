@@ -809,15 +809,22 @@ html[data-fv="1"] .hero__area { border-color: rgba(255, 255, 255, .5); }
   html[data-fv="2"] .hero__area { display: block; margin: 0; padding: 0; border: 0; color: var(--rose-deep); }
   html[data-fv="2"] .hero__vertical { right: auto; left: var(--side); color: var(--rose-deep); text-shadow: none; }
 }
+/* スマホもPCと同じ並び：アーチ形の写真（縦長・PCと同じ切り取り）に、縦書きの見出しを右の縁にかける */
 @media (max-width: 900px) {
-  html[data-fv="2"] .hero { grid-template-rows: auto auto; padding-top: calc(var(--hh) + 16px); }
-  html[data-fv="2"] .hero__photo { justify-self: center; width: 72vw; height: 92vw; }
-  html[data-fv="2"] .hero__photo img { object-position: 98% 50% !important; }
+  html[data-fv="2"] .hero { --arch: 31vw; grid-template-columns: 1fr; grid-template-rows: auto; height: auto; min-height: 0; padding: calc(var(--hh) + 16px) 0 72px; }
+  html[data-fv="2"] .hero__photo { grid-column: 1; grid-row: 1; justify-self: start; margin-left: var(--side); width: calc(var(--arch) * 2); height: calc(var(--arch) * 2 / .63); }
+  html[data-fv="2"] .hero__photo img { object-position: 90% 50% !important; }
   html[data-fv="2"] .hero__name { display: block; }
   html[data-fv="2"] .hero__sep { display: none; }
   html[data-fv="2"] .hero__shape { clip-path: none; border-radius: 999px 999px 0 0; }
   html[data-fv="2"] .hero__shape::before { display: none; }
-  html[data-fv="2"] .hero__copy { align-items: center; text-align: center; padding-top: 32px; }
+  html[data-fv="2"] .hero__copy { position: absolute; inset: 0; display: block; padding: 0; pointer-events: none; grid-area: auto; } /* 行の指定を外して、最初の画面全体を基準にする */
+  html[data-fv="2"] .hero__ttl {
+    position: absolute; top: calc(var(--hh) + 48px); left: calc(var(--side) + var(--arch) * 2 - .6em);
+    writing-mode: vertical-rl; margin: 0; font-size: clamp(30px, 9.4vw, 56px); line-height: 1.2;
+  }
+  html[data-fv="2"] .hero__ttl-s { margin: 0 0 -.4em; }
+  html[data-fv="2"] .hero__lead { position: absolute; left: var(--side); bottom: 24px; margin: 0; }
 }
 
 /* ---------- 3：写真を上に横長で。下に見出しを1行で大きく、写真の裾に重ねる ---------- */
