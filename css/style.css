@@ -253,23 +253,31 @@ body.menu-open .sp-menu nav a:nth-child(4) > * { transition-delay: .59s; }
   display: grid; grid-template-columns: minmax(240px, 1fr) 2fr; gap: 32px 96px; align-items: start;
 }
 .news__head .h2 { margin-bottom: 32px; }
-.news__more { display: inline-flex; align-items: center; gap: 12px; font-size: var(--fs-2); color: var(--rose-deep); border-bottom: 1px solid currentColor; padding-bottom: 4px; }
-.news__more { transition: color .3s; }
-.news__more::after { content: "→"; font-family: var(--f-en); }
-.news__more:hover { color: var(--ink); }
-.news__list { border-top: 1px solid rgba(187, 166, 208, .32); }
+/* 最近の活動：レッスンと同じ白いカードに載せる */
+.news__card { background: var(--paper); border: 1px solid rgba(187, 166, 208, .4); border-radius: 24px; padding: 8px clamp(20px, 3vw, 40px) 28px; }
+.news__more { display: inline-flex; align-items: center; gap: 8px; margin-top: 24px; font-size: var(--fs-2); color: var(--plum); border-bottom: 1px solid currentColor; padding-bottom: 4px; transition: color .3s; }
+.news__more::after { content: "↗"; }
+.news__more:hover { color: var(--rose-deep); }
+.news__list { border-top: 0; }
 .news__list a {
   display: grid; grid-template-columns: auto auto 1fr; align-items: baseline; gap: 8px 24px;
-  padding: 36px 0; border-bottom: 1px solid rgba(187, 166, 208, .32); color: var(--ink); transition: color .3s;
+  padding: 22px 0; color: var(--plum); transition: color .3s;
 }
+.news__list a { position: relative; padding-right: 36px; }
+.news__list a::after { content: "↗"; position: absolute; right: 4px; top: 50%; translate: 0 -50%; color: var(--rose-deep); transition: color .3s; }
 .news__list a:hover { color: var(--rose-deep); }
-.news__list time { font-family: var(--f-en); font-size: var(--fs-4); letter-spacing: .06em; color: var(--ink-2); }
-.news__tag { font-size: var(--fs-1); color: var(--rose-deep); border: 1px solid var(--rose); border-radius: 999px; padding: 0 12px; line-height: 1.9; }
-.news__list p { font-size: var(--fs-3); }
+.news__list a:hover::after { color: var(--plum); }
+.news__list li { border-bottom: 1px solid rgba(122, 110, 134, .22); }
+.news__list li:last-child { border-bottom: 0; }
+.news__list time { font-family: var(--f-en); font-size: var(--fs-4); letter-spacing: .06em; color: #5a4d66; }
+.news__tag { font-size: 13px; color: var(--plum); background: #f3eef8; border: 1px solid rgba(122, 110, 134, .45); border-radius: 999px; padding: 0 12px; line-height: 1.9; }
+.news__list p { font-size: var(--fs-3); color: var(--plum); }
+.news__note { margin-top: 12px; }
 .news__note { grid-column: 2; }
 @media (max-width: 900px) {
   .news { grid-template-columns: 1fr; padding: 120px var(--side); gap: 32px; }
-  .news__list a { grid-template-columns: auto 1fr; padding: 28px 0; }
+  .news__list a { grid-template-columns: auto 1fr; padding: 20px 28px 20px 0; }
+  .news__list a::after { top: 26px; translate: none; }
   .news__list p { grid-column: 1 / -1; }
   .news__note { grid-column: 1; }
 }
@@ -516,7 +524,7 @@ body.menu-open .sp-menu nav a:nth-child(4) > * { transition-delay: .59s; }
 .profile__body .h2 { margin-bottom: 48px; }
 .profile__body > p:not(.en-label):not(.profile__name) { max-width: 32em; margin-bottom: 16px; }
 .profile__name { margin: 48px 0 32px; font-family: var(--f-head); font-size: var(--fs-6); letter-spacing: .14em; }
-.profile__name small { font-family: var(--f-body); font-size: var(--fs-2); color: var(--ink-2); margin-left: 16px; letter-spacing: .1em; }
+.profile__name small { font-family: var(--f-body); font-size: var(--fs-2); color: var(--plum); margin-left: 16px; letter-spacing: .1em; }
 .profile__sign { display: block; font-family: var(--f-en); font-size: var(--fs-9); color: var(--rose-deep); letter-spacing: 0; line-height: 1.1; }
 .profile__tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .profile__tags li { font-size: var(--fs-1); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; background: var(--paper); }
@@ -1082,7 +1090,11 @@ img { filter: saturate(.85) brightness(1.03); }
 /* =========================================================
    スマホ（390px前後）の調整（2026-12-19）。PCには効かない
    ========================================================= */
-.strip__ttl, .form__sp-link { display: none; }
+.form__sp-link { display: none; }
+/* 写真帯の左上に、アカウント名だけ */
+.strip__ttl { padding: 0 var(--side) 16px; font-size: var(--fs-2); }
+.strip__ttl a { display: inline-flex; align-items: center; gap: 6px; font-family: var(--f-label); font-weight: 400; letter-spacing: .04em; color: var(--plum); border-bottom: 1px solid rgba(43, 31, 56, .3); padding-bottom: 2px; transition: color .3s; }
+.strip__ttl a:hover { color: var(--rose-deep); }
 .sp-menu__foot { display: none; }
 @media (max-width: 900px) {
   /* 小さな文字（注釈・日付・ラベル）を読みやすく */
@@ -1125,10 +1137,6 @@ img { filter: saturate(.85) brightness(1.03); }
   .profile__photo img { object-position: 22% 0% !important; }
   .profile__body { padding-bottom: 48px; }
 
-  /* 写真の帯：何の写真かわかる見出し */
-  .strip__ttl { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; padding: 0 var(--side) 16px;
-    font-family: var(--f-head); font-weight: 600; font-size: var(--fs-3); letter-spacing: .1em; white-space: nowrap; }
-  .strip__ttl a { font-family: var(--f-body); font-weight: 400; font-size: 13px; letter-spacing: .04em; color: var(--rose-deep); }
 
   /* 申し込み：埋め込みのかわりに、スマホ用フォームを開くボタン */
   .form__embed iframe { display: none; }

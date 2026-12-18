@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Inter:wght@300;400&family=Noto+Sans+JP:wght@400;500&family=Shippori+Mincho+B1:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261219074539">
+<link rel="stylesheet" href="css/style.css?v=20261219075854">
 </head>
 <body>
 
@@ -58,9 +58,9 @@
 <!-- 案A：大きなメニュー画面（丸いメニューボタンから開く） -->
 <div class="big-menu" aria-hidden="true">
   <nav class="big-menu__list" aria-label="ページ内メニュー">
-    <a href="#news" data-img="https://images.unsplash.com/photo-1503236823255-94609f598e71?w=1000&q=70&auto=format&fit=crop"><i>01</i><span>お知らせ</span><em>Information</em></a>
+    <a href="#news" data-img="https://images.unsplash.com/photo-1503236823255-94609f598e71?w=1000&q=70&auto=format&fit=crop"><i>01</i><span>お知らせ</span><em>News</em></a>
     <!-- コンセプト（いったん非表示）: <a href="#concept" data-img="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=1000&q=70&auto=format&fit=crop"><i>02</i><span>コンセプト</span><em>Concept</em></a> -->
-    <a href="#activity" data-img="img/photo/naito-iron.webp"><i>02</i><span>活動内容</span><em>Activity</em></a>
+    <a href="#activity" data-img="img/photo/naito-iron.webp"><i>02</i><span>活動内容</span><em>Works</em></a>
     <!-- いったん非表示: <a href="#works" data-img="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=1000&q=70&auto=format&fit=crop"><i>03</i><span>実績</span><em>Works</em></a> -->
     <!-- いったん非表示: <a href="#voice" data-img="https://images.unsplash.com/photo-1600481176431-47ad2ab2745d?w=1000&q=70&auto=format&fit=crop"><i>04</i><span>お客様の声</span><em>Voice</em></a> -->
     <a href="#profile" data-img="img/photo/naito-hair.webp"><i>03</i><span>プロフィール</span><em>Profile</em></a>
@@ -68,7 +68,6 @@
   </nav>
   <div class="big-menu__photo"><img src="https://images.unsplash.com/photo-1503236823255-94609f598e71?w=1000&q=70&auto=format&fit=crop" alt=""></div>
   <div class="big-menu__foot">
-    <a href="#apply" class="btn btn--lg">レッスンのお申し込み</a>
     <a href="https://www.instagram.com/_tomomi_naito/" target="_blank" rel="noopener" class="big-menu__sns">Instagram</a>
     <a href="https://ameblo.jp/fs-etoile2015/" target="_blank" rel="noopener" class="big-menu__sns">Blog</a>
   </div>
@@ -76,13 +75,13 @@
 
 <!-- 案B：右端の縦書き目次（いま読んでいる区画に印がつく） -->
 <nav class="side-index" aria-label="ページ内メニュー">
-  <a href="#news" aria-label="お知らせ"><i>01</i><span>お知らせ</span></a>
+  <a href="#news" aria-label="News お知らせ" title="News（お知らせ）"><i>01</i><span>お知らせ</span></a>
   <!-- コンセプト（いったん非表示）: <a href="#concept"><i>02</i><span>コンセプト</span></a> -->
-  <a href="#activity" aria-label="活動内容"><i>02</i><span>活動内容</span></a>
+  <a href="#activity" aria-label="Works 活動内容" title="Works（活動内容）"><i>02</i><span>活動内容</span></a>
   <!-- いったん非表示: <a href="#works"><i>03</i><span>実績</span></a> -->
   <!-- いったん非表示: <a href="#voice"><i>04</i><span>お客様の声</span></a> -->
-  <a href="#profile" aria-label="プロフィール"><i>03</i><span>プロフィール</span></a>
-  <a href="#lesson" aria-label="レッスン"><i>04</i><span>レッスン</span></a>
+  <a href="#profile" aria-label="Profile プロフィール" title="Profile（プロフィール）"><i>03</i><span>プロフィール</span></a>
+  <a href="#lesson" aria-label="Lesson レッスン" title="Lesson（レッスン）"><i>04</i><span>レッスン</span></a>
 </nav>
 
 <main>
@@ -124,13 +123,15 @@
   <div class="news__head">
     <p class="en-label">Information</p>
     <h2 class="h2" data-anchor>最近の活動</h2>
-    <a href="https://ameblo.jp/fs-etoile2015/" target="_blank" rel="noopener" class="news__more">ブログで、ほかの活動も見る</a>
   </div>
+  <div class="news__card">
   <ul class="news__list">
     <li><a href="https://ameblo.jp/fs-etoile2015/" target="_blank" rel="noopener"><time datetime="2026-12-01">2026.12.01</time><span class="news__tag">講座</span><p>中日文化センター「−5歳ヘアメイク講座」1月からのクラスの受付が始まりました</p></a></li>
     <li><a href="https://ameblo.jp/fs-etoile2015/" target="_blank" rel="noopener"><time datetime="2026-11-20">2026.11.20</time><span class="news__tag">執筆</span><p>michill ビューティーに、40代からの眉の描き方の記事を書きました</p></a></li>
     <li><a href="https://ameblo.jp/fs-etoile2015/" target="_blank" rel="noopener"><time datetime="2026-11-08">2026.11.08</time><span class="news__tag">撮影</span><p>名古屋で、ヘアメイクから撮影までのプロデュース撮影会を開きました</p></a></li>
   </ul>
+  <a href="https://ameblo.jp/fs-etoile2015/" target="_blank" rel="noopener" class="news__more">ブログで、ほかの活動も見る</a>
+  </div>
   <p class="note news__note">※日付と内容は仮です</p>
 </section>
 
@@ -292,7 +293,7 @@
     <h2 class="h2" data-anchor>毎日のメイクを、<br>自分をいたわる時間に。</h2>
     <p>美容師、エステティシャンとして24年、<br class="pc">たくさんの女性の肌と顔に触れてきました。</p>
     <p>高価なコスメを使うことだけが、美しさへの近道ではありません。<br class="pc">自分の肌を知り、丁寧に触れ、自分自身を大切に扱うこと。<br class="pc">そのための方法を、ひとりひとりに合わせてお伝えしています。</p>
-    <p class="profile__name"><span class="profile__sign">Tomomi Naito</span>内藤 友美<small>美容家</small></p>
+    <p class="profile__name">内藤 友美<small>美容家</small></p>
     <ul class="profile__tags" hidden>
       <li>美容師免許</li><li>元エステティシャン</li><li>神崎美容塾 一期生</li><li>美的グラニスト</li><li>michill ビューティー執筆</li><li>中日文化センター講師</li><li>池袋コミュニティ・カレッジ講師</li>
     </ul>
@@ -300,25 +301,26 @@
 </section>
 
 <!-- 写真の帯（仮：Instagram の投稿） -->
-<p class="strip__ttl">Instagram の投稿から<a href="https://www.instagram.com/_tomomi_naito/" target="_blank" rel="noopener">@_tomomi_naito ↗</a></p>
+<p class="strip__ttl"><a href="https://www.instagram.com/_tomomi_naito/" target="_blank" rel="noopener" aria-label="Instagram @_tomomi_naito（新しいタブで開く）">@_tomomi_naito<span aria-hidden="true">↗</span></a></p>
 <div class="strip" aria-hidden="true">
+  <!-- 画像の中に文字のない写真だけ（文字入りの投稿は、端で文字が切れるので使わない） -->
   <div class="strip__track">
-    <img src="img/ig/post_Dfo1AOkCRBI.webp" alt="" loading="lazy">
-    <img src="img/ig/post_Df4aF8rpIl0.webp" alt="" loading="lazy">
-    <img src="img/ig/post_Df_-uaDD5xA.webp" alt="" loading="lazy">
-    <img src="img/ig/post_DgH0eShEZkV.webp" alt="" loading="lazy">
-    <img src="img/ig/post_DfuB83VpDvY.webp" alt="" loading="lazy">
-    <img src="img/ig/post_DgcXt9SkVwO.webp" alt="" loading="lazy">
-    <img src="img/ig/post_DgpQ1JIEdgb.webp" alt="" loading="lazy">
-    <img src="img/ig/post_DgXRS7ukW8n.webp" alt="" loading="lazy">
-    <img src="img/ig/post_Dfo1AOkCRBI.webp" alt="" loading="lazy">
-    <img src="img/ig/post_Df4aF8rpIl0.webp" alt="" loading="lazy">
-    <img src="img/ig/post_Df_-uaDD5xA.webp" alt="" loading="lazy">
-    <img src="img/ig/post_DgH0eShEZkV.webp" alt="" loading="lazy">
-    <img src="img/ig/post_DfuB83VpDvY.webp" alt="" loading="lazy">
-    <img src="img/ig/post_DgcXt9SkVwO.webp" alt="" loading="lazy">
-    <img src="img/ig/post_DgpQ1JIEdgb.webp" alt="" loading="lazy">
-    <img src="img/ig/post_DgXRS7ukW8n.webp" alt="" loading="lazy">
+    <img src="img/ig/portrait.webp" alt="" loading="lazy">
+    <img src="img/ig/lecture.webp" alt="" loading="lazy">
+    <img src="img/photo/naito-lipstick.webp" alt="" loading="lazy">
+    <img src="img/ig/makeup.webp" alt="" loading="lazy">
+    <img src="img/photo/mirror-smile.webp" alt="" loading="lazy">
+    <img src="img/ig/group.webp" alt="" loading="lazy">
+    <img src="img/photo/naito-hair.webp" alt="" loading="lazy">
+    <img src="img/photo/lesson-vanity.webp" alt="" loading="lazy">
+    <img src="img/ig/portrait.webp" alt="" loading="lazy">
+    <img src="img/ig/lecture.webp" alt="" loading="lazy">
+    <img src="img/photo/naito-lipstick.webp" alt="" loading="lazy">
+    <img src="img/ig/makeup.webp" alt="" loading="lazy">
+    <img src="img/photo/mirror-smile.webp" alt="" loading="lazy">
+    <img src="img/ig/group.webp" alt="" loading="lazy">
+    <img src="img/photo/naito-hair.webp" alt="" loading="lazy">
+    <img src="img/photo/lesson-vanity.webp" alt="" loading="lazy">
   </div>
 </div>
 
@@ -379,6 +381,6 @@
 </footer>
 
 
-<script src="js/main.js?v=20261219074539"></script>
+<script src="js/main.js?v=20261219075854"></script>
 </body>
 </html>
