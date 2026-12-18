@@ -111,6 +111,9 @@ ul, ol { list-style: none; }
 }
 @media (max-width: 900px) { .hd { gap: 16px; } .hd__en { font-size: var(--fs-5); } .hd__cta { padding: 8px 16px; font-size: var(--fs-1); } }
 .hd__en, .hd__ja, .hd__cta { white-space: nowrap; }
+/* ヘッダーの「お申し込み」：主張を弱める（白地＋ボルドーの枠と文字。乗せると薄いラベンダー） */
+.hd__cta { background: rgba(255, 255, 255, .7); color: var(--bordeaux); border: 1px solid var(--bordeaux); min-height: 44px; padding: 0 22px; transition: background .25s; }
+.hd__cta:hover { background: #f1ebf7; }
 @media (max-width: 400px) { .hd { gap: 8px; } .hd__ja { display: none; } .hd__en { font-size: var(--fs-4); } .hd__cta { padding: 8px 12px; } .hero__lead { font-size: var(--fs-1); } }
 
 /* ヘッダーの外部リンク（Instagram・ブログ・記事） */
@@ -139,7 +142,6 @@ body.menu-open .hd__menu-ic i { background: var(--ivory); }
   border-radius: 999px 999px 0 0; overflow: hidden; opacity: 0; translate: 0 48px;
   transition: opacity .8s var(--ease), translate 1.2s cubic-bezier(.16, 1, .3, 1);
 }
-.sp-menu__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(43, 31, 56, .55), rgba(43, 31, 56, .1)); }
 .sp-menu__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
 body.menu-open .sp-menu__photo { opacity: 1; translate: 0 0; transition-delay: .45s; }
 body.menu-open .sp-menu.is-overlap .sp-menu__photo { opacity: .5; } /* 目次の文字と重なる画面では写真を薄く */
@@ -149,8 +151,8 @@ body.menu-open .sp-menu.is-overlap .sp-menu__photo { opacity: .5; } /* 目次の
   padding: 10px 0; overflow: hidden;
 }
 .sp-menu nav a > * { translate: 0 110%; opacity: 0; transition: translate 1s cubic-bezier(.16, 1, .3, 1), opacity .6s var(--ease); }
-.sp-menu nav a { grid-template-rows: auto auto; }
-.sp-menu nav i { grid-row: 1 / 3; font-family: var(--f-en); font-size: var(--fs-4); color: var(--rose-deep); }
+.sp-menu nav a { grid-template-columns: 2.4em 1fr; grid-template-rows: auto auto; align-items: center; }
+.sp-menu nav i { grid-row: 1; align-self: center; font-family: var(--f-en); font-size: var(--fs-4); line-height: 1; color: var(--rose-deep); }
 .sp-menu nav span { grid-column: 2; font-size: var(--fs-2); letter-spacing: .14em; color: rgba(248, 245, 251, .7); margin-top: 2px; }
 .sp-menu nav em { font-family: var(--f-en); font-size: clamp(28px, 8vw, 38px); line-height: 1.2; letter-spacing: .04em; color: var(--ivory); }
 body.menu-open .sp-menu nav a > * { translate: 0 0; opacity: 1; }
@@ -371,18 +373,27 @@ body.menu-open .sp-menu nav a:nth-child(4) > * { transition-delay: .59s; }
 /* 活動ごとの「もっと見る」：講座の写真とお声／寄稿した記事 */
 .rs__more { grid-column: 1 / -1; grid-row: 2; margin: 96px var(--side) 0; }
 .rs__more:not(.col) { display: grid; grid-template-columns: 1fr; gap: 72px; align-items: start; }
-.rs__gallery ul { max-width: 960px; }
+
 .rs__more-ttl { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-family: var(--f-head); font-weight: 600; font-size: var(--fs-5); letter-spacing: .1em; margin-bottom: 24px; }
 .rs__more-ttl a { font-family: var(--f-body); font-weight: 400; font-size: var(--fs-2); color: var(--rose-deep); border-bottom: 1px solid var(--rose); padding-bottom: 2px; transition: color .3s; }
 .rs__more-ttl a:hover { color: var(--ink); }
 .rs__more-ttl a::after { content: " ↗"; }
-.rs__gallery ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-.rs__gallery li { aspect-ratio: 4 / 5; overflow: hidden; background: var(--paper); }
 .rs__gallery img { width: 100%; height: 100%; object-fit: cover; }
 /* 写っているものの大きさがそろうように、切り取る位置を写真ごとに */
-.rs__gallery li:nth-child(1) img { object-position: 30% 55%; }
-.rs__gallery li:nth-child(2) img { object-position: 50% 42%; }
-.rs__gallery li:nth-child(3) img { object-position: 58% 50%; }
+.rs__gallery li:nth-child(3n+1) img { object-position: 30% 55%; }
+.rs__gallery li:nth-child(3n+2) img { object-position: 50% 42%; }
+.rs__gallery li:nth-child(3n) img { object-position: 58% 50%; }
+/* 講座の様子：横に流れ続けるカード（下の写真の帯とは逆向き・ゆっくり・角丸のカードで間をあける・小さめ） */
+.rs__more, .rs__gallery { min-width: 0; } /* 流れる写真の長さで、区画が横に広がらないように */
+.rs__marquee { overflow: hidden; margin: 0 calc(var(--side) * -1); padding: 4px 0; }
+.rs__track { display: flex; width: max-content; animation: rsMarquee 60s linear infinite; }
+/* 間隔は右の余白で取る（gap だと半分の位置がずれて、つなぎ目で写真が跳ねる） */
+.rs__track li { flex: none; margin-right: var(--mq-gap, 20px); width: clamp(150px, 14vw, 220px); aspect-ratio: 4 / 5; overflow: hidden; border-radius: 24px; background: var(--paper); }
+.rs__marquee:hover .rs__track, .rs__marquee.is-paused .rs__track { animation-play-state: paused; }
+@keyframes rsMarquee { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .rs__track { animation: none; transform: none; }
+}
 /* 受講した方の声：白いカード（薄いライラックの枠・角丸24px）。PCは2列、スマホは1列 */
 .rs__voices { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; }
 .rs__voices > .rs__more-ttl, .rs__voices > .note { grid-column: 1 / -1; }
@@ -408,7 +419,7 @@ body.menu-open .sp-menu nav a:nth-child(4) > * { transition-delay: .59s; }
   .rs__voices { grid-template-columns: 1fr; gap: 16px; }
   .rs__voices figure { padding: 24px 22px 22px; }
   .rs__voices .rs__q { font-size: var(--fs-4); }
-  .rs__gallery ul { gap: 8px; }
+  .rs__track { --mq-gap: 14px; }
   .col.rs__more { margin-top: 56px; }
 }
 
@@ -444,7 +455,10 @@ body.menu-open .sp-menu nav a:nth-child(4) > * { transition-delay: .59s; }
   display: flex; justify-content: space-between; align-items: center; margin-top: 16px; padding: 14px 20px;
   background: var(--bordeaux); color: #fff; border-radius: 999px; font-size: var(--fs-2); letter-spacing: .06em; transition: background .3s;
 }
-.ls__apply::after { content: "↓"; }
+.ls__apply::after { content: "↗"; }
+.ls__apply-note { margin-top: 10px; font-size: 12px; line-height: 1.7; color: var(--ink-2); }
+.ls__apply-note a { text-decoration: underline; text-underline-offset: 3px; }
+#apply { scroll-margin-top: 120px; }
 .ls__apply:hover { background: var(--plum); }
 @media (max-width: 900px) {
   .lesson__grid { grid-template-columns: 1fr; gap: 64px; }
@@ -1068,6 +1082,7 @@ img { filter: saturate(.85) brightness(1.03); }
   .form__embed-alt, .form__note { color: var(--ink-2); }
   /* ヘッダーの「お申し込み」：押しやすい高さ（44px） */
   .hd__cta { min-height: 44px; padding: 0 16px; }
+  .hd__cta:hover { background: #f1ebf7; }
 
   /* 本文は行末までそろえて組む（文節で早めに折り返すと、行が細切れになる） */
   main p { word-break: normal; line-break: strict; }

@@ -299,9 +299,15 @@
   }), { threshold: .6 });
   $$("[data-count]").forEach(el => countIO.observe(el));
 
+  // 講座の様子（流れる写真）：指で触れている間は止める
+  $$(".rs__marquee").forEach(mq => {
+    mq.addEventListener("touchstart", () => mq.classList.add("is-paused"), { passive: true });
+    ["touchend", "touchcancel"].forEach(ev => mq.addEventListener(ev, () => mq.classList.remove("is-paused"), { passive: true }));
+  });
+
   // フォーム：かんたんな入力チェックと、送信後の案内（送信先は未接続）
   const form = $(".form");
-  form.addEventListener("submit", e => {
+  if (form) form.addEventListener("submit", e => {
     e.preventDefault();
     let ok = true;
     $$("input[required]", form).forEach(inp => {

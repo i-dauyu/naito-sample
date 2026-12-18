@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Inter:wght@300;400&family=Noto+Sans+JP:wght@400;500&family=Shippori+Mincho+B1:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261219071427">
+<link rel="stylesheet" href="css/style.css?v=20261219073245">
 </head>
 <body>
 
@@ -29,9 +29,8 @@
   <div class="hd__sns">
     <a href="https://www.instagram.com/_tomomi_naito/" target="_blank" rel="noopener" aria-label="Instagram（新しいタブで開く）"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" class="dot"/></svg></a>
     <a href="https://ameblo.jp/fs-etoile2015/" target="_blank" rel="noopener">Blog</a>
-    <a href="https://michill.jp/writer/naitotomomi" target="_blank" rel="noopener">Column</a>
   </div>
-  <a href="#reserve" class="btn hd__cta">お申し込み</a>
+  <a href="#apply" class="btn hd__cta">お申し込み</a>
   <button class="hd__menu" aria-label="メニューを開く" aria-expanded="false"><span class="hd__menu-txt" aria-hidden="true"><b>Menu</b><b>Close</b></span><span class="hd__menu-ja" aria-hidden="true"><b>Menu</b><b>Close</b></span><span class="hd__menu-ring" aria-hidden="true"><svg viewBox="0 0 64 64"><path id="menuRing" d="M32,32 m-23,0 a23,23 0 1,1 46,0 a23,23 0 1,1 -46,0" fill="none"/><text><textPath href="#menuRing" textLength="144" lengthAdjust="spacing">MENU · MENU · MENU · </textPath></text></svg></span><span class="hd__menu-ic" aria-hidden="true"><i></i><i></i></span></button>
 </header>
 
@@ -49,11 +48,9 @@
   </nav>
   <!-- 左下：お申し込みと SNS（右下の写真と釣り合いをとる） -->
   <div class="sp-menu__foot">
-    <a href="#reserve" class="btn sp-menu__cta">お申し込み</a>
     <ul class="sp-menu__sns">
       <li><a href="https://www.instagram.com/_tomomi_naito/" target="_blank" rel="noopener">Instagram</a></li>
       <li><a href="https://ameblo.jp/fs-etoile2015/" target="_blank" rel="noopener">Blog</a></li>
-      <li><a href="https://michill.jp/writer/naitotomomi" target="_blank" rel="noopener">Column</a></li>
     </ul>
   </div>
 </div>
@@ -71,10 +68,9 @@
   </nav>
   <div class="big-menu__photo"><img src="https://images.unsplash.com/photo-1503236823255-94609f598e71?w=1000&q=70&auto=format&fit=crop" alt=""></div>
   <div class="big-menu__foot">
-    <a href="#reserve" class="btn btn--lg">レッスンのお申し込み</a>
+    <a href="#apply" class="btn btn--lg">レッスンのお申し込み</a>
     <a href="https://www.instagram.com/_tomomi_naito/" target="_blank" rel="noopener" class="big-menu__sns">Instagram</a>
     <a href="https://ameblo.jp/fs-etoile2015/" target="_blank" rel="noopener" class="big-menu__sns">Blog</a>
-    <a href="https://michill.jp/writer/naitotomomi" target="_blank" rel="noopener" class="big-menu__sns">Column</a>
   </div>
 </div>
 
@@ -168,12 +164,30 @@
     </div>
     <div class="rs__more">
       <div class="rs__gallery">
-        <p class="rs__more-ttl">講座の様子<a href="https://www.instagram.com/_tomomi_naito/" target="_blank" rel="noopener">Instagram で見る</a></p>
-        <ul>
+        <p class="rs__more-ttl">講座の様子</p>
+        <!-- 横に流れ続ける写真（3枚を3回並べて1組、同じ組をもう1つつなげて切れ目なく回す。2回目以降は読み上げない） -->
+        <div class="rs__marquee">
+        <ul class="rs__track">
           <li><img src="img/ig/post_DgH0eShEZkV.webp" alt="（仮・Instagramより）講座の準備をする内藤友美さん" loading="lazy"></li>
           <li><img src="img/ig/post_Df4aF8rpIl0.webp" alt="（仮・Instagramより）講座の裏側" loading="lazy"></li>
           <li><img src="img/ig/group.webp" alt="（仮・Instagramより）講座会場での集合写真" loading="lazy"></li>
+          <li aria-hidden="true"><img src="img/ig/post_DgH0eShEZkV.webp" alt="" loading="lazy"></li>
+          <li aria-hidden="true"><img src="img/ig/post_Df4aF8rpIl0.webp" alt="" loading="lazy"></li>
+          <li aria-hidden="true"><img src="img/ig/group.webp" alt="" loading="lazy"></li>
+          <li aria-hidden="true"><img src="img/ig/post_DgH0eShEZkV.webp" alt="" loading="lazy"></li>
+          <li aria-hidden="true"><img src="img/ig/post_Df4aF8rpIl0.webp" alt="" loading="lazy"></li>
+          <li aria-hidden="true"><img src="img/ig/group.webp" alt="" loading="lazy"></li>
+          <li aria-hidden="true"><img src="img/ig/post_DgH0eShEZkV.webp" alt="" loading="lazy"></li>
+          <li aria-hidden="true"><img src="img/ig/post_Df4aF8rpIl0.webp" alt="" loading="lazy"></li>
+          <li aria-hidden="true"><img src="img/ig/group.webp" alt="" loading="lazy"></li>
+          <li aria-hidden="true"><img src="img/ig/post_DgH0eShEZkV.webp" alt="" loading="lazy"></li>
+          <li aria-hidden="true"><img src="img/ig/post_Df4aF8rpIl0.webp" alt="" loading="lazy"></li>
+          <li aria-hidden="true"><img src="img/ig/group.webp" alt="" loading="lazy"></li>
+          <li aria-hidden="true"><img src="img/ig/post_DgH0eShEZkV.webp" alt="" loading="lazy"></li>
+          <li aria-hidden="true"><img src="img/ig/post_Df4aF8rpIl0.webp" alt="" loading="lazy"></li>
+          <li aria-hidden="true"><img src="img/ig/group.webp" alt="" loading="lazy"></li>
         </ul>
+        </div>
       </div>
       <div class="rs__voices">
         <p class="rs__more-ttl">受講した方の声</p>
@@ -329,8 +343,9 @@
         <li><b>当日150分</b>デモを見て、ご自身の手で実践</li>
         <li><b>レッスン後</b>無料のメール相談1回付き</li>
       </ul>
-      <p class="ls__price"><span>名古屋・対面・150分</span><b>¥33,000</b></p>
-      <a href="#reserve" class="ls__apply">申し込みフォームへ</a>
+      <p class="ls__price" id="apply"><span>名古屋・対面・150分</span><b>¥33,000</b></p>
+      <a href="https://ws.formzu.net/dist/S827973024/" class="ls__apply" target="_blank" rel="noopener">申し込みフォームを開く</a>
+      <p class="ls__apply-note">フォームは別のページで開きます。表示されない場合は<a href="https://ws.formzu.net/dist/S827973024/">こちらから開いてください</a>。</p>
       </div>
     </article>
     <!-- Lesson 02・03：いったん非表示（2026-12-09） -->
@@ -353,70 +368,16 @@
 </section>
 
 
-<!-- 9. お問い合わせ・お申し込み -->
-<!-- お問い合わせ：いったん「パーソナルビューティーレッスンの申し込みフォームだけ」（2026-12-09）。写真・ご用件・サイトのフォームは hidden で残してある -->
-<section class="reserve reserve--embed" id="reserve">
-  <div class="reserve__head">
-    <p class="en-label">Application</p>
-    <h2 class="reserve__ttl" data-anchor>レッスンの<br class="sp">お申し込み</h2>
-    <p class="reserve__lead">パーソナル<wbr>ビューティーレッスン<span>名古屋・対面・150分・33,000円（税込）</span></p>
-  </div>
-  <div class="reserve__photo" hidden>
-    <img src="https://images.unsplash.com/photo-1503236823255-94609f598e71?w=1400&q=75&auto=format&fit=crop" alt="" loading="lazy">
-    <div class="reserve__over">
-      <p class="en-label en-label--light">Contact</p>
-      <h2 class="reserve__ttl">お問い合わせ・<br>お申し込み</h2>
-      <ul class="reserve__gets">
-        <li>パーソナルビューティーレッスンのお申し込み</li>
-        <li>講座・執筆・撮影など、お仕事のご依頼</li>
-        <li>そのほかのご相談</li>
-      </ul>
-    </div>
-  </div>
-  <div class="reserve__formwrap">
-    <form class="form" novalidate>
-      <p class="form__time" hidden>入力は約1分</p>
-      <fieldset class="form__f" hidden>
-        <legend>ご用件<span>必須</span></legend>
-        <div class="form__choices">
-          <label><input type="radio" name="kind" value="レッスン" checked><span>レッスンの<br>お申し込み</span></label>
-          <label><input type="radio" name="kind" value="お仕事"><span>お仕事の<br>ご依頼</span></label>
-          <label><input type="radio" name="kind" value="その他"><span>そのほかの<br>ご相談</span></label>
-        </div>
-      </fieldset>
-      <div class="form__embed">
-        <p class="form__embed-lead" hidden>パーソナルビューティーレッスン（名古屋・対面・150分・¥33,000）のお申し込みフォームです。</p>
-        <iframe src="https://ws.formzu.net/dist/S827973024/" title="パーソナルビューティーレッスン申し込みフォーム" loading="lazy"></iframe>
-        <!-- スマホ：埋め込みだと表が横にはみ出し、ページとフォームの二重スクロールになるので、スマホ用のフォームを別ページで開く -->
-        <a class="btn btn--lg btn--block form__sp-link" href="https://ws.formzu.net/sfgen/S827973024/" target="_blank" rel="noopener">申し込みフォームを開く<small>スマホ用のフォームが別のページで開きます</small></a>
-        <p class="form__embed-alt">表示されない場合は<a href="https://ws.formzu.net/dist/S827973024/" target="_blank" rel="noopener">こちらから開いてください</a>。</p>
-      </div>
-      <div class="form__own" hidden>
-      <div class="form__f"><label for="f-name">お名前<span>必須</span></label><input id="f-name" name="name" autocomplete="name" placeholder="例）内藤 花子" required></div>
-      <div class="form__f"><label for="f-mail">メールアドレス<span>必須</span></label><input id="f-mail" name="email" type="email" autocomplete="email" placeholder="例）hanako@example.com" required></div>
-      <div class="form__f"><label for="f-tel">電話番号<span>必須</span></label><input id="f-tel" name="tel" type="tel" autocomplete="tel" placeholder="例）090-1234-5678" required></div>
-      <div class="form__f"><label for="f-msg">内容<em>任意</em></label><textarea id="f-msg" name="message" rows="4" placeholder="受けたいレッスンや、ご依頼の内容・時期など"></textarea></div>
-      <button type="submit" class="btn btn--lg btn--block">この内容で送る<small>2日以内に、メールでお返事します</small></button>
-      <p class="form__note">入力いただいた情報は、ご連絡のためだけに使います。</p>
-      <div class="form__done" hidden><p class="form__done-ttl">お問い合わせありがとうございます。</p><p>2日以内に、メールでお返事をお送りします。</p></div>
-      <div class="form__after">
-        <p>送信したあとの流れ</p>
-        <ol><li>2日以内に、メールでお返事します</li><li>レッスンは日程を、お仕事は内容とスケジュールをご相談します</li><li>当日、お会いできるのを楽しみにしています</li></ol>
-      </div>
-      </div>
-    </form>
-  </div>
-</section>
 
 </main>
 
 <!-- フッター -->
 <footer class="ft">
-  <div class="ft__sns"><a href="https://www.instagram.com/_tomomi_naito/" target="_blank" rel="noopener">Instagram</a><a href="https://ameblo.jp/fs-etoile2015/" target="_blank" rel="noopener">Blog</a><a href="https://michill.jp/writer/naitotomomi" target="_blank" rel="noopener">michill</a><a href="#">プライバシーポリシー</a></div>
+  <div class="ft__sns"><a href="https://www.instagram.com/_tomomi_naito/" target="_blank" rel="noopener">Instagram</a><a href="https://ameblo.jp/fs-etoile2015/" target="_blank" rel="noopener">Blog</a><a href="#">プライバシーポリシー</a></div>
   <p class="ft__copy">© Tomomi Naito</p>
 </footer>
 
 
-<script src="js/main.js?v=20261219071427"></script>
+<script src="js/main.js?v=20261219073245"></script>
 </body>
 </html>
