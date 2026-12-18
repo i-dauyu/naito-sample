@@ -88,7 +88,7 @@
     const fs = `precision mediump float;uniform vec2 r;uniform float t;
       vec3 blob(vec2 uv,vec2 c,vec3 col,float s){float d=length(uv-c);return col*exp(-d*d/s);}
       void main(){vec2 uv=gl_FragCoord.xy/r;uv.x*=r.x/r.y;float a=r.x/r.y;float tt=t*.12;
-        vec3 base=vec3(.965,.95,.98);
+        vec3 base=vec3(.982,.972,.962);
         vec2 p1=vec2(a*(.25+.18*sin(tt*.9)),.7+.15*cos(tt*.7));
         vec2 p2=vec2(a*(.75+.15*cos(tt*.6)),.3+.18*sin(tt*.8));
         vec2 p3=vec2(a*(.55+.22*sin(tt*.5+1.)),.85+.1*sin(tt*1.1));
