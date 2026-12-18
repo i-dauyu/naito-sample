@@ -29,6 +29,129 @@
   root.dataset.btn = BTN[q.get("btn")] ? q.get("btn") : "4";
   root.dataset.fv = FV[q.get("fv")] ? q.get("fv") : "2";
   root.dataset.nav = NAV[navPick] ? navPick : "b";
+  // スマホの最初の画面の余白の埋め方を見比べる（?sp=a／b／c）。決まったら1つだけ残す
+  if (["a", "b", "c"].includes(q.get("sp"))) root.dataset.sp = q.get("sp");
+  // PCの最初の画面の余白の飾りを見比べる（?deco=1 線のアーチ／2 光の玉／3 きらめき／4 円と点の線画／5 線のアーチ＋きらめき）
+  root.dataset.deco = ["1", "2", "3", "4", "5"].includes(q.get("deco")) ? q.get("deco") : "2"; // 決定：2 光の玉
+  // 下の区画の下地（?bg=1 光の玉／2 白と淡い紫を交互／3 ページ全体のグラデーション／4 紙のような質感）。決まったら1つだけ残す
+  root.dataset.bg = ["10", "11", "12"].includes(q.get("bg")) ? q.get("bg") : "12"; // いったん 12（色が混ざる）に決定。10・11 も ?bg= で見られるように残す
+  // 5：ページ全体の後ろに、ゆっくり流れる霧（Vanta.js の FOG・MITライセンス。three.js が必要なので、この案のときだけ読み込む）
+  const FOG_COLORS = {
+    10: { midtoneColor: 0xdfd2ec, lowlightColor: 0xf2d9e5, baseColor: 0xf4f1f7 }
+  };
+
+  const startFog = () => {
+    if (document.getElementById("bg-fx") || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const fx = document.createElement("div");
+    fx.id = "bg-fx"; fx.setAttribute("aria-hidden", "true");
+    document.body.prepend(fx);
+    const load = src => new Promise((ok, ng) => { const t = document.createElement("script"); t.src = src; t.onload = ok; t.onerror = ng; document.head.append(t); });
+    load("https://cdn.jsdelivr.net/npm/three@0.134.0/build/three.min.js")
+      .then(() => load("https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.fog.min.js"))
+      .then(() => {
+        window.VANTA.FOG({
+          el: fx, mouseControls: false, touchControls: false, gyroControls: false,
+          // 色の差を少し広げて、流れがわかるように。速さは 1.6（0.6 だと止まって見えた）
+          // 霧の色（はじめの霧と、彩度を落とした霧の中間）
+          highlightColor: 0xffffff, ...FOG_COLORS[root.dataset.bg],
+          blurFactor: 0.55, speed: 1.6, zoom: 0.9
+        });
+      })
+      .catch(() => fx.remove());
+  };
+  // ページ全体の後ろに置く背景の入れ物（6〜8で使う）
+  const makeFx = () => {
+    if (document.getElementById("bg-fx")) return null;
+    const fx = document.createElement("div");
+    fx.id = "bg-fx"; fx.setAttribute("aria-hidden", "true");
+    document.body.prepend(fx);
+    return fx;
+  };
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // 11：光沢のある大きな波の面（Vanta.js の WAVES・MIT）。淡い紫の、ゆったりうねる3Dの面
+  const startWaves = () => {
+    const fx = makeFx(); if (!fx || still) return;
+    const load = src => new Promise((ok, ng) => { const t = document.createElement("script"); t.src = src; t.onload = ok; t.onerror = ng; document.head.append(t); });
+    load("https://cdn.jsdelivr.net/npm/three@0.134.0/build/three.min.js")
+      .then(() => load("https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.waves.min.js"))
+      .then(() => window.VANTA.WAVES({ el: fx, mouseControls: false, touchControls: false, gyroControls: false, color: 0xcbbbdf, shininess: 35, waveHeight: 14, waveSpeed: 0.45, zoom: 0.85 }))
+      .catch(() => fx.remove());
+  };
+
+  // 12：大きな色のかたまりがゆっくり混ざり合うメッシュグラデーション（自作のWebGL）。紫・ピンク・白がはっきり動く
+  const startMesh = () => {
+    const fx = makeFx(); if (!fx) return;
+    const c = document.createElement("canvas"); fx.append(c);
+    const gl = c.getContext("webgl"); if (!gl) return;
+    const vs = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
+    const fs = `precision mediump float;uniform vec2 r;uniform float t;
+      vec3 blob(vec2 uv,vec2 c,vec3 col,float s){float d=length(uv-c);return col*exp(-d*d/s);}
+      void main(){vec2 uv=gl_FragCoord.xy/r;uv.x*=r.x/r.y;float a=r.x/r.y;float tt=t*.12;
+        vec3 base=vec3(.965,.95,.98);
+        vec2 p1=vec2(a*(.25+.18*sin(tt*.9)),.7+.15*cos(tt*.7));
+        vec2 p2=vec2(a*(.75+.15*cos(tt*.6)),.3+.18*sin(tt*.8));
+        vec2 p3=vec2(a*(.55+.22*sin(tt*.5+1.)),.85+.1*sin(tt*1.1));
+        vec2 p4=vec2(a*(.15+.12*cos(tt*.75+2.)),.15+.12*cos(tt*.9));
+        vec3 w=blob(uv,p1,vec3(.80,.72,.90),.18)+blob(uv,p2,vec3(.95,.79,.87),.16)+blob(uv,p3,vec3(1.),.10)+blob(uv,p4,vec3(.73,.65,.86),.12);
+        float k=blob(uv,p1,vec3(1.),.18).x+blob(uv,p2,vec3(1.),.16).x+blob(uv,p3,vec3(1.),.10).x+blob(uv,p4,vec3(1.),.12).x;
+        vec3 col=mix(base,w/max(k,.0001),clamp(k,0.,1.));
+        gl_FragColor=vec4(col,1.);}`;
+    const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+    const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr); gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const ur = gl.getUniformLocation(pr, "r"), ut = gl.getUniformLocation(pr, "t");
+    const size = () => { const d = Math.min(devicePixelRatio, 1.5); c.width = innerWidth * d; c.height = innerHeight * d; gl.viewport(0, 0, c.width, c.height); };
+    size(); addEventListener("resize", size);
+    const draw = ms => { gl.uniform2f(ur, c.width, c.height); gl.uniform1f(ut, ms / 1000); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); if (!still) requestAnimationFrame(draw); };
+    requestAnimationFrame(draw);
+  };
+  const FX = { 10: startFog, 11: startWaves, 12: startMesh };
+  if (FX[root.dataset.bg]) FX[root.dataset.bg]();
+  // ?pick をつけると、画面の下に切り替えボタンが出る（飾り・スマホの最初の画面を1ページで見比べる）
+  if (q.has("pick") || q.has("deco") || q.has("sp") || q.has("bg")) {
+    const DECO = { 1: "1 線のアーチ", 2: "2 光の玉", 3: "3 きらめき", 4: "4 円と点", 5: "5 アーチ＋きらめき" };
+    const SP = { "": "今の形", a: "A 縦に伸ばす", b: "B 大きく重ねる", c: "C 文字で埋める" };
+    const bar = document.createElement("div");
+    bar.className = "nav-switch nav-switch--pick";
+    const row = (title, key, items) => {
+      const r = document.createElement("div");
+      r.className = "nav-switch__row";
+      const label = document.createElement("span");
+      label.textContent = title;
+      r.append(label);
+      Object.keys(items).forEach(k => {
+        const b = document.createElement("button");
+        b.type = "button"; b.textContent = items[k];
+        b.classList.toggle("is-on", (root.dataset[key] || "") === k);
+        b.addEventListener("click", () => {
+          if (k) root.dataset[key] = k; else delete root.dataset[key];
+          r.querySelectorAll("button").forEach(x => x.classList.toggle("is-on", x === b));
+          const u = new URLSearchParams(location.search);
+          u.set("pick", ""); if (k) u.set(key, k); else u.delete(key);
+          history.replaceState(null, "", "?" + u.toString().replace(/=(&|$)/g, "$1"));
+          // 5〜8 はページ全体の後ろに絵を描くので、切り替えたら読み込み直す
+          if (key === "bg") { location.reload(); return; }
+        });
+        r.append(b);
+      });
+      return r;
+    };
+    const wide = matchMedia("(min-width: 901px)").matches;
+    const BG = { 10: "10 霧", 11: "11 波の面", 12: "12 色が混ざる" };
+    // 見比べるとき以外は小さくたためるように
+    const fold = document.createElement("button");
+    fold.type = "button"; fold.className = "nav-switch__fold";
+    const setFold = on => { bar.classList.toggle("is-folded", on); fold.textContent = on ? "切り替えを開く" : "たたむ"; sessionStorage.setItem("pickFold", on ? "1" : ""); };
+    fold.addEventListener("click", () => setFold(!bar.classList.contains("is-folded")));
+    // 下地を背景全体に敷くと最初の画面の飾り（光の玉）は隠れるので、PCでは「飾り」の切り替えは出さない
+    bar.append(fold, row("下地", "bg", BG));
+    if (!wide) bar.append(row("最初の画面", "sp", SP));
+    setFold(sessionStorage.getItem("pickFold") === "1");
+    document.body.append(bar);
+  }
   const isA = () => root.dataset.nav === "a";
   if (NAV[navPick]) {
     root.dataset.nav = navPick;
