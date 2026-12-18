@@ -152,8 +152,9 @@ body.menu-open .sp-menu__photo { opacity: 1; translate: 0 0; transition: opacity
   padding: 10px 0; overflow: hidden;
 }
 .sp-menu nav a > * { translate: 0 110%; opacity: 0; transition: translate 1s cubic-bezier(.16, 1, .3, 1), opacity .6s var(--ease); }
-.sp-menu nav a { grid-template-columns: 2.4em 1fr; grid-template-rows: auto auto; align-items: center; }
-.sp-menu nav i { grid-row: 1; align-self: center; position: relative; top: .2em; /* 英字は字面が下寄りなので、見た目の中心に合わせて少し下げる */ font-family: var(--f-en); font-size: var(--fs-4); line-height: 1; color: var(--rose-deep); }
+.sp-menu nav a { grid-template-columns: 2.4em 1fr; grid-template-rows: auto auto; align-items: baseline; }
+/* 数字の下端を、英字のベースラインにそろえる */
+.sp-menu nav i { grid-row: 1; align-self: baseline; font-family: var(--f-en); font-size: var(--fs-4); line-height: 1; color: var(--rose-deep); }
 .sp-menu nav span { grid-column: 2; font-size: var(--fs-2); letter-spacing: .14em; color: rgba(248, 245, 251, .7); margin-top: 2px; }
 .sp-menu nav em { font-family: var(--f-en); font-size: clamp(28px, 8vw, 38px); line-height: 1.2; letter-spacing: .04em; color: var(--ivory); }
 body.menu-open .sp-menu nav a > * { translate: 0 0; opacity: 1; }
@@ -683,15 +684,11 @@ body.menu-open .sp-menu nav a:nth-child(4) > * { transition-delay: .59s; }
 .js .hero__vertical {
   opacity: 0; transform: translateY(8px); transition: opacity 1s var(--ease), transform 1s var(--ease);
 }
-/* 「40代からの〜」は、見出しが出はじめて（.9s）から1秒後に、左からすっと入る */
+/* 「40代からの〜」は、見出しが出はじめて（.9s）から少し置いて（2.2s）、下から8pxだけ上がりながら1.2秒でふわっと出る（PC・スマホ共通） */
 .js .hero__lead {
-  opacity: 0; transform: translateX(-48px); transition: opacity 1.2s var(--ease), transform 1.4s cubic-bezier(.16, 1, .3, 1);
+  opacity: 0; transform: translateY(8px); transition: opacity 1.2s cubic-bezier(.33, 0, .2, 1), transform 1.2s cubic-bezier(.33, 0, .2, 1);
 }
-.js .hero.is-in .hero__lead { opacity: 1; transform: none; transition-delay: 1.9s; }
-/* PCでは、さらにゆっくり（すっと浮かぶように2秒以上かけて入る） */
-@media (min-width: 901px) {
-  .js .hero__lead { transform: translateX(-64px); transition: opacity 2.6s var(--ease), transform 3.2s cubic-bezier(.16, 1, .3, 1); }
-}
+.js .hero.is-in .hero__lead { opacity: 1; transform: none; transition-delay: 2.2s; }
 .js .hero.is-in .hero__vertical { opacity: 1; transform: none; transition-delay: 2.2s; }
 
 @media (prefers-reduced-motion: reduce) {
