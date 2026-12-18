@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Inter:wght@300;400&family=Noto+Sans+JP:wght@400;500&family=Shippori+Mincho+B1:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261218232509">
+<link rel="stylesheet" href="css/style.css?v=20261218234938">
 </head>
 <body>
 
@@ -38,7 +38,6 @@
 <!-- スマホ用メニュー -->
 <div class="sp-menu" aria-hidden="true">
   <div class="sp-menu__photo" aria-hidden="true"><img src="img/photo/naito-hair.webp" alt="" loading="lazy"></div>
-  <p class="sp-menu__vertical" aria-hidden="true">Graceful &amp; Lovely Beauty</p>
   <nav>
     <a href="#news"><i>01</i><em>Information</em></a>
     <!-- コンセプト（いったん非表示）: <a href="#concept"><i>02</i>コンセプト</a> -->
@@ -72,13 +71,13 @@
 
 <!-- 案B：右端の縦書き目次（いま読んでいる区画に印がつく） -->
 <nav class="side-index" aria-label="ページ内メニュー">
-  <a href="#news"><i>01</i><span>お知らせ</span></a>
+  <a href="#news" aria-label="お知らせ"><i>01</i><span>お知らせ</span></a>
   <!-- コンセプト（いったん非表示）: <a href="#concept"><i>02</i><span>コンセプト</span></a> -->
-  <a href="#activity"><i>02</i><span>活動内容</span></a>
+  <a href="#activity" aria-label="活動内容"><i>02</i><span>活動内容</span></a>
   <!-- いったん非表示: <a href="#works"><i>03</i><span>実績</span></a> -->
   <!-- いったん非表示: <a href="#voice"><i>04</i><span>お客様の声</span></a> -->
-  <a href="#profile"><i>03</i><span>プロフィール</span></a>
-  <a href="#lesson"><i>04</i><span>レッスン</span></a>
+  <a href="#profile" aria-label="プロフィール"><i>03</i><span>プロフィール</span></a>
+  <a href="#lesson" aria-label="レッスン"><i>04</i><span>レッスン</span></a>
 </nav>
 
 <main>
@@ -177,7 +176,7 @@
   </article>
 
   <article class="rs rs--rev">
-    <div class="rs__photo reveal-photo" data-dir="right"><img src="img/ig/post_Df_-uaDD5xA.webp" alt="（仮・Instagramより）2026AW ベストコスメのレビュー"></div>
+    <div class="rs__photo rs__photo--post reveal-photo" data-dir="right"><img src="img/ig/post_Df_-uaDD5xA.webp" alt="（仮・Instagramより）2026AW ベストコスメのレビュー"></div>
     <div class="rs__card">
       <p class="rs__no">02</p>
       <p class="rs__en">Writing &amp; Media</p>
@@ -268,8 +267,8 @@
   <div class="profile__body">
     <p class="en-label">Profile</p>
     <h2 class="h2" data-anchor>毎日のメイクを、<br>自分をいたわる時間に。</h2>
-    <p>美容師、エステティシャンとして24年、たくさんの女性の肌と顔に触れてきました。</p>
-    <p>高価なコスメを使うことだけが、美しさへの近道ではありません。自分の肌を知り、丁寧に触れ、自分自身を大切に扱うこと。そのための方法を、ひとりひとりに合わせてお伝えしています。</p>
+    <p>美容師、エステティシャンとして24年、<br class="pc">たくさんの女性の肌と顔に触れてきました。</p>
+    <p>高価なコスメを使うことだけが、美しさへの近道ではありません。<br class="pc">自分の肌を知り、丁寧に触れ、自分自身を大切に扱うこと。<br class="pc">そのための方法を、ひとりひとりに合わせてお伝えしています。</p>
     <p class="profile__name"><span class="profile__sign">Tomomi Naito</span>内藤 友美<small>美容家</small></p>
     <ul class="profile__tags" hidden>
       <li>美容師免許</li><li>元エステティシャン</li><li>神崎美容塾 一期生</li><li>美的グラニスト</li><li>michill ビューティー執筆</li><li>中日文化センター講師</li><li>池袋コミュニティ・カレッジ講師</li>
@@ -410,6 +409,6 @@
 </footer>
 
 
-<script src="js/main.js?v=20261218232509"></script>
+<script src="js/main.js?v=20261218234938"></script>
 </body>
 </html>
