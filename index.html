@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Inter:wght@300;400&family=Noto+Sans+JP:wght@400;500&family=Shippori+Mincho+B1:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261218234938">
+<link rel="stylesheet" href="css/style.css?v=20261219064927">
 </head>
 <body>
 
@@ -39,14 +39,23 @@
 <div class="sp-menu" aria-hidden="true">
   <div class="sp-menu__photo" aria-hidden="true"><img src="img/photo/naito-hair.webp" alt="" loading="lazy"></div>
   <nav>
-    <a href="#news"><i>01</i><em>Information</em></a>
+    <a href="#news"><i>01</i><em>News</em><span>お知らせ</span></a>
     <!-- コンセプト（いったん非表示）: <a href="#concept"><i>02</i>コンセプト</a> -->
-    <a href="#activity"><i>02</i><em>Activity</em></a>
+    <a href="#activity"><i>02</i><em>Works</em><span>活動内容</span></a>
     <!-- いったん非表示: <a href="#works"><i>03</i>実績</a> -->
     <!-- いったん非表示: <a href="#voice"><i>04</i>お客様の声</a> -->
-    <a href="#profile"><i>03</i><em>Profile</em></a>
-    <a href="#lesson"><i>04</i><em>Lesson</em></a>
+    <a href="#profile"><i>03</i><em>Profile</em><span>プロフィール</span></a>
+    <a href="#lesson"><i>04</i><em>Lesson</em><span>レッスン</span></a>
   </nav>
+  <!-- 左下：お申し込みと SNS（右下の写真と釣り合いをとる） -->
+  <div class="sp-menu__foot">
+    <a href="#reserve" class="btn sp-menu__cta">お申し込み</a>
+    <ul class="sp-menu__sns">
+      <li><a href="https://www.instagram.com/_tomomi_naito/" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://ameblo.jp/fs-etoile2015/" target="_blank" rel="noopener">Blog</a></li>
+      <li><a href="https://michill.jp/writer/naitotomomi" target="_blank" rel="noopener">Column</a></li>
+    </ul>
+  </div>
 </div>
 
 <!-- 案A：大きなメニュー画面（丸いメニューボタンから開く） -->
@@ -189,9 +198,9 @@
       <a href="https://michill.jp/writer/naitotomomi" target="_blank" rel="noopener" class="news__more">michill の記事をすべて見る</a>
     </div>
     <ul class="col__list">
-      <li><a href="https://michill.jp/beauty/252578" target="_blank" rel="noopener"><span class="col__img"><img src="img/ig/col_252578.webp" alt="" loading="lazy"></span><span class="col__meta"><b>michill</b><time datetime="2026-12-06">2026.12.06</time></span><p>40代の目元は締めすぎNG！老け見えしない冬のブラウンアイシャドウの塗り方MAP</p><span class="col__go" aria-hidden="true">↗</span></a></li>
-      <li><a href="https://michill.jp/beauty/252140" target="_blank" rel="noopener"><span class="col__img"><img src="img/ig/col_252140.webp" alt="" loading="lazy"></span><span class="col__meta"><b>michill</b><time datetime="2026-11-28">2026.11.28</time></span><p>アイシャドウとチークの位置で老けて見える人多いです！40代のオバ見え解決メイク</p><span class="col__go" aria-hidden="true">↗</span></a></li>
-      <li><a href="https://michill.jp/beauty/248730" target="_blank" rel="noopener"><span class="col__img"><img src="img/ig/col_248730.webp" alt="" loading="lazy"></span><span class="col__meta"><b>michill</b><time datetime="2026-11-03">2026.11.03</time></span><p>そのアイシャドウ古見えします！誰でも今っぽ顔になれる似合いカラーの選び方＆塗り方</p><span class="col__go" aria-hidden="true">↗</span></a></li>
+      <li><a href="https://michill.jp/beauty/252578" target="_blank" rel="noopener"><span class="col__img"><img src="img/ig/col_252578.webp" alt="" loading="lazy"></span><span class="col__meta"><b>michill</b><time datetime="2026-12-06">2026.12.06</time></span><p>40代の目元は締めすぎNG！<span class="nw">老け見えしない</span>冬のブラウンアイシャドウの<span class="nw">塗り方MAP</span></p><span class="col__go" aria-hidden="true">↗</span></a></li>
+      <li><a href="https://michill.jp/beauty/252140" target="_blank" rel="noopener"><span class="col__img"><img src="img/ig/col_252140.webp" alt="" loading="lazy"></span><span class="col__meta"><b>michill</b><time datetime="2026-11-28">2026.11.28</time></span><p>アイシャドウとチークの位置で<span class="nw">老けて見える</span>人多いです！40代の<span class="nw">オバ見え解決メイク</span></p><span class="col__go" aria-hidden="true">↗</span></a></li>
+      <li><a href="https://michill.jp/beauty/248730" target="_blank" rel="noopener"><span class="col__img"><img src="img/ig/col_248730.webp" alt="" loading="lazy"></span><span class="col__meta"><b>michill</b><time datetime="2026-11-03">2026.11.03</time></span><p>そのアイシャドウ<span class="nw">古見えします！</span>誰でも<span class="nw">今っぽ顔</span>になれる似合いカラーの<span class="nw">選び方＆塗り方</span></p><span class="col__go" aria-hidden="true">↗</span></a></li>
     </ul>
   </div>
   </article>
@@ -277,6 +286,7 @@
 </section>
 
 <!-- 写真の帯（仮：Instagram の投稿） -->
+<p class="strip__ttl">Instagram の投稿から<a href="https://www.instagram.com/_tomomi_naito/" target="_blank" rel="noopener">@_tomomi_naito ↗</a></p>
 <div class="strip" aria-hidden="true">
   <div class="strip__track">
     <img src="img/ig/post_Dfo1AOkCRBI.webp" alt="" loading="lazy">
@@ -377,6 +387,8 @@
       <div class="form__embed">
         <p class="form__embed-lead" hidden>パーソナルビューティーレッスン（名古屋・対面・150分・¥33,000）のお申し込みフォームです。</p>
         <iframe src="https://ws.formzu.net/dist/S827973024/" title="パーソナルビューティーレッスン申し込みフォーム" loading="lazy"></iframe>
+        <!-- スマホ：埋め込みだと表が横にはみ出し、ページとフォームの二重スクロールになるので、スマホ用のフォームを別ページで開く -->
+        <a class="btn btn--lg btn--block form__sp-link" href="https://ws.formzu.net/sfgen/S827973024/" target="_blank" rel="noopener">申し込みフォームを開く<small>スマホ用のフォームが別のページで開きます</small></a>
         <p class="form__embed-alt">表示されない場合は<a href="https://ws.formzu.net/dist/S827973024/" target="_blank" rel="noopener">こちらから開いてください</a>。</p>
       </div>
       <div class="form__own" hidden>
@@ -409,6 +421,6 @@
 </footer>
 
 
-<script src="js/main.js?v=20261218234938"></script>
+<script src="js/main.js?v=20261219064927"></script>
 </body>
 </html>

@@ -35,7 +35,7 @@
   --ease: cubic-bezier(.22, .8, .2, 1);
 }
 @media (max-width: 900px) {
-  :root { --fs-6: 24px; --fs-7: 28px; --fs-8: 36px; --fs-9: 44px; --fs-10: 56px; --sec: 144px; --hh: 64px; }
+  :root { --fs-6: 24px; --fs-7: 28px; --fs-8: 36px; --fs-9: 44px; --fs-10: 56px; --sec: 96px; --hh: 64px; }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -149,7 +149,9 @@ body.menu-open .sp-menu.is-overlap .sp-menu__photo { opacity: .5; } /* 目次の
   padding: 10px 0; overflow: hidden;
 }
 .sp-menu nav a > * { translate: 0 110%; opacity: 0; transition: translate 1s cubic-bezier(.16, 1, .3, 1), opacity .6s var(--ease); }
-.sp-menu nav i { font-family: var(--f-en); font-size: var(--fs-4); color: var(--rose); }
+.sp-menu nav a { grid-template-rows: auto auto; }
+.sp-menu nav i { grid-row: 1 / 3; font-family: var(--f-en); font-size: var(--fs-4); color: var(--rose-deep); }
+.sp-menu nav span { grid-column: 2; font-size: var(--fs-2); letter-spacing: .14em; color: rgba(248, 245, 251, .7); margin-top: 2px; }
 .sp-menu nav em { font-family: var(--f-en); font-size: clamp(28px, 8vw, 38px); line-height: 1.2; letter-spacing: .04em; color: var(--ivory); }
 body.menu-open .sp-menu nav a > * { translate: 0 0; opacity: 1; }
 body.menu-open .sp-menu nav a:nth-child(1) > * { transition-delay: .35s; }
@@ -1045,3 +1047,73 @@ img { filter: saturate(.85) brightness(1.03); }
 .rs__photo, .rs__gallery li, .ls__photo, .worry__photo, .profile__photo, .reserve__photo { border-radius: 24px; overflow: hidden; isolation: isolate; }
 .strip__track img { border-radius: 24px; }
 .col__img { border-radius: 0; } /* 角丸はカード全体でつける */
+
+/* =========================================================
+   スマホ（390px前後）の調整（2026-12-19）。PCには効かない
+   ========================================================= */
+.strip__ttl, .form__sp-link { display: none; }
+.sp-menu__foot { display: none; }
+@media (max-width: 900px) {
+  /* 小さな文字（注釈・日付・ラベル）を読みやすく */
+  :root { --fs-1: 13px; }
+  .note { font-size: 13px; color: var(--ink-2); }
+  .col__meta b, .rs__en { font-size: 12px; color: var(--ink-2); }
+  .form__embed-alt, .form__note { color: var(--ink-2); }
+  /* ヘッダーの「お申し込み」：押しやすい高さ（44px） */
+  .hd__cta { min-height: 44px; padding: 0 16px; }
+
+  /* 本文は行末までそろえて組む（文節で早めに折り返すと、行が細切れになる） */
+  main p { word-break: normal; line-break: strict; }
+  main :is(.h2, .h3, .hero__lead, .reserve__lead, .news__list p, .rs__q, .voice__q, .ls__ttl, .worry__answer) { word-break: auto-phrase; }
+
+  /* 最初の画面：見出しを写真の右に出す（「私へ。」が写真の白地にかからない）。
+     写真を少し縦長にして下の空きを減らし、残りはスクロールの線でつなぐ */
+  html[data-fv="2"] .hero {
+    --arch: 27vw;
+    --photo-h: clamp(var(--arch) * 2 / .63, 100svh - var(--hh) - 220px, var(--arch) * 2 / .45);
+    --fv-off: max(16px, (100svh - var(--hh) - var(--photo-h) - 120px) * .35);
+  }
+  html[data-fv="2"] .hero__ttl { left: calc(var(--side) + var(--arch) * 2 + 12px); font-size: clamp(28px, 9vw, 52px); }
+  html[data-fv="2"] .hero__scroll { left: calc(var(--side) + 1px); top: calc(var(--hh) + var(--fv-off) + var(--photo-h) + 24px + 48px); bottom: 0; height: auto; }
+
+  /* 最近の活動：カテゴリは文字の幅だけの短いピル */
+  .news { padding: var(--sec) var(--side); }
+  .news__tag { justify-self: start; padding: 0 10px; }
+
+  /* 活動内容：大きな番号は写真に半分かけず、カードの中の頭に置く */
+  .rs__card, .rs--rev .rs__card { margin: -48px var(--side) 0; padding: 32px 24px 32px; }
+  .rs__no { position: static; display: block; font-size: var(--fs-9); margin-bottom: 12px; }
+  .rs, .rs--rev { margin-bottom: 72px; }
+
+  /* 寄稿記事：タイトルの大きさと行の折り返しを整え、カードの高さをそろえる */
+  .col__list p { font-size: 16px; line-height: 1.75; text-wrap: pretty; min-height: calc(1.75em * 3); }
+
+  /* プロフィール：本人（左奥に立っている方）の顔が切れないように、上と左を基準に */
+  .profile__photo { height: 72svh; }
+  .profile__photo img { object-position: 22% 0% !important; }
+  .profile__body { padding-bottom: 48px; }
+
+  /* 写真の帯：何の写真かわかる見出し */
+  .strip__ttl { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; padding: 0 var(--side) 16px;
+    font-family: var(--f-head); font-weight: 600; font-size: var(--fs-3); letter-spacing: .1em; white-space: nowrap; }
+  .strip__ttl a { font-family: var(--f-body); font-weight: 400; font-size: 13px; letter-spacing: .04em; color: var(--rose-deep); }
+
+  /* 申し込み：埋め込みのかわりに、スマホ用フォームを開くボタン */
+  .form__embed iframe { display: none; }
+  .form__sp-link { display: flex; min-height: 64px; }
+  .reserve--embed { padding-bottom: 72px; }
+
+  /* スマホ用メニュー：左下にお申し込みと SNS。右下の写真と高さをそろえて釣り合いをとる */
+  .sp-menu__foot {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 20px; margin-top: auto;
+    max-width: calc(100% - 46vw - 16px);
+    opacity: 0; translate: 0 16px; transition: opacity .6s var(--ease), translate .8s var(--ease);
+  }
+  body.menu-open .sp-menu__foot { opacity: 1; translate: 0 0; transition-delay: .55s; }
+  .sp-menu__cta { min-height: 48px; padding: 0 28px; background: var(--ivory); color: var(--plum); }
+  .sp-menu__cta:hover { background: #fff; }
+  .sp-menu__sns { display: flex; flex-direction: column; gap: 6px; font-family: var(--f-en); font-size: var(--fs-3); letter-spacing: .08em; }
+  .sp-menu__sns a { display: inline-block; padding: 6px 0; color: var(--rose); transition: color .3s; }
+  .sp-menu__sns a:hover { color: var(--ivory); }
+}
+@media (max-width: 900px) and (prefers-reduced-motion: reduce) { .sp-menu__foot { transition: none; } }
