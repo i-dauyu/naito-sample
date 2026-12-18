@@ -201,19 +201,6 @@
   // メニュー（案A では大きなメニュー画面、それ以外はスマホ用メニュー）
   const menuBtn = $(".hd__menu");
   const bigMenu = $(".big-menu");
-  // スマホ用メニュー：目次の文字と写真が重なる画面では、写真を薄くして文字を読みやすくする
-  const spOverlap = () => {
-    const m = $(".sp-menu"), ph = $(".sp-menu__photo");
-    if (!m || !ph) return;
-    // 位置はどれも .sp-menu の左上から測る（a と em の offsetParent は .sp-menu）
-    const phTop = ph.offsetTop, phLeft = ph.offsetLeft;
-    const hit = $$(".sp-menu nav a").some(a => {
-      const em = a.querySelector("em");
-      return em && a.offsetTop + a.offsetHeight > phTop && em.offsetLeft + em.offsetWidth > phLeft;
-    });
-    m.classList.toggle("is-overlap", hit);
-  };
-  addEventListener("resize", spOverlap);
   const setMenu = open => {
     const cls = isA() ? "bigmenu-open" : "menu-open";
     if (open) {
@@ -225,7 +212,7 @@
       });
     }
     document.body.classList.remove("menu-open", "bigmenu-open");
-    if (open) { spOverlap(); document.body.classList.add(cls); }
+    if (open) document.body.classList.add(cls);
     menuBtn.setAttribute("aria-expanded", open);
     menuBtn.setAttribute("aria-label", open ? "メニューを閉じる" : "メニューを開く");
     $(".sp-menu").setAttribute("aria-hidden", !(open && !isA()));
