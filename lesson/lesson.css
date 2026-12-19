@@ -278,9 +278,9 @@ ul, ol { list-style: none; }
 
 /* ---------- 6. 料金 ---------- */
 .price__card { max-width: 920px; margin: 0 auto; padding: clamp(28px, 4vw, 48px) clamp(20px, 5vw, 64px); } /* 上下を均等に（1行目の上の余白は0に） */
-/* 料金カードだけ淡いラベンダーの地色（ほかのカードは白のまま）。文字はプラムのままなのでコントラストは約13:1 */
-.card.price__card { background: #f1ebf7; border-color: rgba(187, 166, 208, .8); }
-.price__row { display: grid; grid-template-columns: 9em 1fr; gap: 8px 24px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--line); }
+/* 料金カードも白の地（ほかのカードと同じ）。罫線は白の地で薄く見えないよう少し濃く */
+.card.price__card { border-color: rgba(187, 166, 208, .8); }
+.price__row { display: grid; grid-template-columns: 9em 1fr; gap: 8px 24px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid rgba(187, 166, 208, .75); }
 .price__row dt { font-family: var(--f-head); font-weight: 600; font-size: 16px; letter-spacing: .1em; color: var(--plum); }
 .price__row dd { font-size: 17px; line-height: 1.8; color: var(--ink); }
 .price__row--main { padding: 0 0 24px; }
@@ -295,11 +295,11 @@ ul, ol { list-style: none; }
 .price__cancel li + li { margin-top: 6px; }
 @media (max-width: 900px) { .price__br { display: block; } } /* スマホは決めた位置で2行に（PCは1行のまま） */
 .price__cancel li::before { content: ""; position: absolute; left: 2px; top: .85em; width: 5px; height: 5px; border-radius: 50%; background: var(--lilac-deep); }
-.price__agree { margin-top: 24px; padding: 16px 20px; border-radius: 16px; background: rgba(255, 255, 255, .7); /* ラベンダーの地の上なので白に */ font-size: 15px; line-height: 1.9; color: var(--ink); text-align: center; }
+.price__agree { margin-top: 24px; padding: 16px 20px; border-radius: 16px; background: #f1ebf7; /* 白の地の上なので、箱が見えるよう淡いラベンダーに */ font-size: 15px; line-height: 1.9; color: var(--ink); text-align: center; }
 .price__sub { display: block; margin-top: 4px; font-size: 14px; line-height: 1.8; color: var(--ink-3); } /* 行の中の小さい補足 */
 @media (max-width: 900px) {
   .price__row { grid-template-columns: 1fr; gap: 2px; padding: 16px 0; }
-  .price__row dt { font-size: 14px; color: var(--ink-3); } /* ラベンダーの地でも読める濃さに */
+  .price__row dt { font-size: 14px; color: var(--ink-2); } /* ラベルは少し濃く */
   .price__row dd { font-size: 16px; }
   .price__row--main { padding: 0 0 18px; }
   .price__row--main dt { align-self: start; }
