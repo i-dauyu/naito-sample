@@ -358,7 +358,8 @@ ul, ol { list-style: none; }
 
 /* ---------- フッター ---------- */
 /* 行間は本文（2倍）より詰めて1.6倍に */
-.ft { background: var(--plum); color: #f8f5fb; padding: 48px var(--side); text-align: center; line-height: 1.6; }
+/* 背景：申込みボタンの紫（#4b2f69）と区別がつくよう、もとの --plum より暗く赤み寄りのプラムに */
+.ft { background: #1f101d; color: #f8f5fb; padding: 48px var(--side); text-align: center; line-height: 1.6; }
 .ft__ttl { font-family: var(--f-head); font-weight: 600; font-size: 18px; letter-spacing: .14em; }
 .ft__sub { margin-top: 8px; font-size: 14px; letter-spacing: .08em; color: rgba(248, 245, 251, .85); }
 .ft__note { margin-top: 4px; font-size: 13px; color: rgba(248, 245, 251, .7); }
