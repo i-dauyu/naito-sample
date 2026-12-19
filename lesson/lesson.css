@@ -101,62 +101,18 @@ ul, ol { list-style: none; }
   transition: background .4s, box-shadow .4s;
 }
 .hd.is-solid { background: rgba(252, 250, 247, .88); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 1px 0 rgba(187, 166, 208, .3); }
-.hd__logo { margin-right: auto; font-family: var(--f-head); font-weight: 600; font-size: 18px; letter-spacing: .12em; white-space: nowrap; color: var(--plum); }
-.hd__nav { display: flex; gap: 28px; font-size: 15px; white-space: nowrap; }
-.hd__nav a { position: relative; padding: 8px 0; color: var(--ink); }
-.hd__nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 1px; background: var(--lilac-deep); transform: scaleX(0); transform-origin: right; transition: transform .8s var(--ease); }
-.hd__nav a:hover::after { transform: scaleX(1); transform-origin: left; }
-.hd__cta { min-height: 46px; padding: 0 22px; font-size: 14px; }
-.hd__menu { display: none; }
-@media (max-width: 1080px) {
-  .hd { gap: 16px; }
-  .hd__nav { display: none; }
-  /* HPと同じ：濃い紫の丸の中に白い線を2本 */
-  .hd__menu {
-    display: grid; place-content: center; gap: 8px; flex: none; width: 48px; height: 48px; margin-right: -4px; padding: 0;
-    border: 0; border-radius: 50%; background: var(--plum); cursor: pointer; transition: background .4s var(--ease);
-  }
-  .hd__menu i { display: block; width: 18px; height: 1px; background: var(--ivory); transition: transform .4s var(--ease), width .4s var(--ease); }
-  .hd__menu i:last-child { width: 11px; justify-self: end; }
-  body.menu-open .hd__menu { background: var(--ivory); }
-  body.menu-open .hd__menu i { width: 18px; background: var(--plum); }
-  body.menu-open .hd__menu i:first-child { transform: translateY(4.5px) rotate(45deg); }
-  body.menu-open .hd__menu i:last-child { transform: translateY(-4.5px) rotate(-45deg); }
-}
+/* ヘッダーは左にページ名、右に申し込みボタンだけ（PC・スマホ共通。ナビ・メニューは置かない） */
+.hd { justify-content: space-between; gap: 16px; }
+.hd__logo { flex: none; font-family: var(--f-head); font-weight: 600; font-size: 18px; letter-spacing: .12em; line-height: 1.4; white-space: nowrap; color: var(--plum); }
+.hd__cta { flex: none; min-height: 46px; padding: 0 22px; font-size: 14px; }
 @media (max-width: 900px) {
-  .hd__cta { display: none; } /* スマホは画面下の申し込みボタンとメニューの中に */
-  .hd__logo { font-size: 15px; letter-spacing: .08em; }
+  /* スマホ：ページ名を「パーソナル／ビューティーレッスン」の2行にして、ボタンと並べる */
+  .hd__logo { font-size: 14px; letter-spacing: .08em; }
+  .hd__logo span { display: block; }
+  .hd__cta { min-height: 44px; padding: 0 16px; font-size: 13px; letter-spacing: .04em; gap: .35em; }
 }
-
-/* メニュー：ボタンから濃い紫の円が広がる（HPと同じ） */
-.sp-menu {
-  position: fixed; inset: 0; z-index: 40; overflow: hidden auto; background: var(--plum); color: var(--ivory);
-  padding: calc(var(--hh) + 32px) var(--side) 48px; display: flex; flex-direction: column; gap: 40px;
-  visibility: hidden; clip-path: circle(0 at var(--mx, calc(100% - 44px)) var(--my, 38px));
-  transition: clip-path .8s cubic-bezier(.7, 0, .2, 1), visibility 0s .8s;
-}
-body.menu-open { overflow: hidden; }
-body.menu-open .sp-menu { visibility: visible; clip-path: circle(150vmax at var(--mx, calc(100% - 44px)) var(--my, 38px)); transition: clip-path .8s cubic-bezier(.7, 0, .2, 1), visibility 0s; }
-body.menu-open .hd { background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
-body.menu-open .hd__logo { color: var(--ivory); }
-body.menu-open .hd__cta { opacity: 0; pointer-events: none; }
-.sp-menu nav { display: flex; flex-direction: column; }
-.sp-menu nav a {
-  display: flex; align-items: baseline; gap: 20px; padding: 12px 0; border-bottom: 1px solid rgba(240, 235, 245, .16);
-  font-family: var(--f-head); font-weight: 600; font-size: clamp(22px, 6vw, 30px); letter-spacing: .1em; line-height: 1.4;
-  opacity: 0; translate: 0 16px; transition: opacity .8s var(--ease), translate .8s var(--ease);
-}
-.sp-menu nav i { width: 2em; font-family: var(--f-num); font-style: normal; font-weight: 400; font-size: 17px; color: var(--lilac); }
-body.menu-open .sp-menu nav a { opacity: 1; translate: 0 0; }
-body.menu-open .sp-menu nav a:nth-child(1) { transition-delay: .3s; }
-body.menu-open .sp-menu nav a:nth-child(2) { transition-delay: .36s; }
-body.menu-open .sp-menu nav a:nth-child(3) { transition-delay: .42s; }
-body.menu-open .sp-menu nav a:nth-child(4) { transition-delay: .48s; }
-body.menu-open .sp-menu nav a:nth-child(5) { transition-delay: .54s; }
-body.menu-open .sp-menu nav a:nth-child(6) { transition-delay: .6s; }
-.sp-menu__cta { align-self: flex-start; min-height: 56px; padding: 0 32px; font-size: 16px; border-color: rgba(187, 166, 208, .7); opacity: 0; transition: opacity .8s var(--ease) .1s; }
-body.menu-open .sp-menu__cta { opacity: 1; transition-delay: .66s; }
-@media (max-width: 900px) { .sp-menu__cta { align-self: stretch; } }
+/* 375px未満（小さめのスマホ）は、ページ名とボタンを少しだけ小さく */
+@media (max-width: 374px) { .hd { gap: 10px; } .hd__logo { font-size: 13px; letter-spacing: .04em; } .hd__cta { padding: 0 12px; font-size: 12px; letter-spacing: .02em; } }
 
 /* ---------- 1. 最初の画面 ---------- */
 .hero {
@@ -351,7 +307,12 @@ body.menu-open .sp-menu__cta { opacity: 1; transition-delay: .66s; }
 .ft__ttl { font-family: var(--f-head); font-weight: 600; font-size: 18px; letter-spacing: .14em; }
 .ft__sub { margin-top: 8px; font-size: 14px; letter-spacing: .08em; color: rgba(248, 245, 251, .85); }
 .ft__note { margin-top: 4px; font-size: 13px; color: rgba(248, 245, 251, .7); }
-@media (max-width: 900px) { .ft { padding-bottom: 120px; } } /* 下の申し込みボタンに隠れないように */
+/* スマホ：画面下の申し込みバー（高さ約84px＋iPhoneの下の余白）の分だけ、ページの一番下に余白をとる */
+@media (max-width: 900px) {
+  :root { --bar-h: calc(84px + env(safe-area-inset-bottom)); }
+  html { scroll-padding-bottom: calc(var(--bar-h) + 16px); }
+  .ft { padding-bottom: calc(56px + var(--bar-h)); }
+}
 
 /* ---------- スマホ：画面下の申し込みボタン ---------- */
 .fixed-cta { display: none; }
@@ -364,7 +325,6 @@ body.menu-open .sp-menu__cta { opacity: 1; transition-delay: .66s; }
   }
   .fixed-cta .btn { width: 100%; box-shadow: 0 10px 30px rgba(43, 31, 56, .18); }
   .fixed-cta.is-show { translate: 0 0; pointer-events: auto; }
-  body.menu-open .fixed-cta { translate: 0 110%; }
 }
 
 /* =========================================================

@@ -10,24 +10,6 @@
   const onScroll = () => header.classList.toggle("is-solid", scrollY > 40);
   onScroll(); addEventListener("scroll", onScroll, { passive: true });
 
-  // メニュー（PCの幅が狭いとき・スマホ）：ボタンの真ん中から円が広がる
-  const menuBtn = $(".hd__menu");
-  const menu = $(".sp-menu");
-  const setMenu = open => {
-    if (open) {
-      const r = menuBtn.getBoundingClientRect();
-      menu.style.setProperty("--mx", r.left + r.width / 2 + "px");
-      menu.style.setProperty("--my", r.top + r.height / 2 + "px");
-    }
-    document.body.classList.toggle("menu-open", open);
-    menuBtn.setAttribute("aria-expanded", open);
-    menuBtn.setAttribute("aria-label", open ? "メニューを閉じる" : "メニューを開く");
-    menu.setAttribute("aria-hidden", !open);
-  };
-  menuBtn.addEventListener("click", () => setMenu(!document.body.classList.contains("menu-open")));
-  $$("a", menu).forEach(a => a.addEventListener("click", () => setMenu(false)));
-  addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
-
   // 写真・文字：画面に入ったら1回だけ動かす
   const io = new IntersectionObserver(entries => entries.forEach(en => {
     if (!en.isIntersecting) return;
