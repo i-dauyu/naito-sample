@@ -10,9 +10,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Noto+Sans+JP:wght@400;500;600&family=Shippori+Mincho+B1:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="lesson.css?v=20261219q">
+<link rel="stylesheet" href="lesson.css?v=20261219r">
 </head>
 <body>
+<!-- 改行位置：文字の途中では改行しない（CSSの keep-all）。改行してよい所（文節の切れ目）にだけ <wbr> を入れている。
+     「スキンケア・メイク・ヘア」のような一続きの言葉は <span class="nw"> で囲む。文章を足すときも同じように -->
 
 <!-- ヘッダー -->
 <header class="hd" id="top">
@@ -31,7 +33,7 @@
   <div class="hero__copy">
     <p class="en-label">NAGOYA · PERSONAL BEAUTY LESSON</p>
     <h1 class="hero__ttl" data-lines><span class="ln"><span>今の私に必要な美容を</span></span><span class="ln"><span>知って、</span></span><span class="ln"><span>もっと自分を好きになる。</span></span></h1>
-    <p class="hero__sub">大人のためのパーソナルビューティーレッスン</p>
+    <p class="hero__sub">大人のための<wbr>パーソナルビューティーレッスン</p>
     <ul class="hero__info" aria-label="名古屋｜対面｜150分｜33,000円（税込）">
       <li>名古屋</li><li>対面</li><li>150分</li><li>33,000円（税込）</li>
     </ul>
@@ -49,7 +51,7 @@
       <p class="en-label">A BEAUTY LESSON FOR YOU NOW</p>
       <h2 class="h2"><span class="ln"><span>「今の私」に、</span></span><span class="ln"><span>心地よく似合う美容を。</span></span></h2>
     </div>
-    <p class="intro__txt">今の自分に合う方法を、対話と実践を通して一緒に見つけていきましょう。</p>
+    <p class="intro__txt">今の自分に<wbr>合う<wbr>方法を、<wbr>対話と<wbr>実践を<wbr>通して<wbr>一緒に<wbr>見つけていきましょう。</p>
   </div>
 </section>
 
@@ -61,11 +63,11 @@
       <h2 class="h2"><span class="ln"><span>こんなお悩みは</span></span><span class="ln"><span>ありませんか。</span></span></h2>
     </div>
     <ol class="concerns__list">
-      <li class="card"><i>01</i><span>今の肌に合うケアがわからない</span></li>
-      <li class="card"><i>02</i><span>昔のメイクが今の自分に合わない</span></li>
-      <li class="card"><i>03</i><span>眉やアイメイクがうまく決まらない</span></li>
-      <li class="card"><i>04</i><span>自分に似合うヘアスタイルを知りたい</span></li>
-      <li class="card"><i>05</i><span>家でも続けられる方法を身につけたい</span></li>
+      <li class="card"><i>01</i><span>今の肌に<wbr>合う<wbr>ケアが<wbr>わからない</span></li>
+      <li class="card"><i>02</i><span>昔の<wbr>メイクが<wbr>今の<wbr>自分に<wbr>合わない</span></li>
+      <li class="card"><i>03</i><span>眉や<wbr>アイメイクが<wbr>うまく<wbr>決まらない</span></li>
+      <li class="card"><i>04</i><span>自分に<wbr>似合う<wbr>ヘアスタイルを<wbr>知りたい</span></li>
+      <li class="card"><i>05</i><span>家でも<wbr>続けられる<wbr>方法を<wbr>身につけたい</span></li>
     </ol>
   </div>
 </section>
@@ -76,28 +78,28 @@
     <div class="sec-head">
       <p class="en-label">WHAT YOU WILL LEARN</p>
       <h2 class="h2"><span class="ln"><span>肌も、顔も、髪も。</span></span><span class="ln"><span>今の私に合わせて。</span></span></h2>
-      <p class="lead">スキンケア・メイク・ヘアスタイリングを横断して学ぶ150分。必要なことに重点を置けるよう、内容を<strong class="em">個別に組み立てます</strong>。</p>
+      <p class="lead"><span class="nw">スキンケア・メイク・ヘアスタイリング</span>を<wbr>横断して<wbr>学ぶ<wbr>150分。<wbr>必要な<wbr>ことに<wbr>重点を<wbr>置けるよう、<wbr>内容を<wbr><strong class="em">個別に<wbr>組み立てます</strong>。</p>
     </div>
     <div class="learn__grid">
       <article class="card learn__card">
         <div class="learn__photo"><img src="../img/ig/lecture.webp" alt="スキンケアアイテムを並べる内藤友美さん" style="object-position:50% 92%"></div>
         <div class="learn__body">
           <h3 class="learn__ttl">SKINCARE</h3>
-          <p>肌悩みを確認し、クレンジングとケアを一緒に実践。合うアイテムも提案します。</p>
+          <p>肌悩みを<wbr>確認し、<wbr>クレンジングとケアを<wbr>一緒に<wbr>実践。<wbr>合うアイテムも<wbr>提案します。</p>
         </div>
       </article>
       <article class="card learn__card">
         <div class="learn__photo"><img src="../img/photo/naito-lipstick.webp" alt="リップを手にほほえむ内藤友美さん" class="learn__img--makeup"></div>
         <div class="learn__body">
           <h3 class="learn__ttl">MAKEUP</h3>
-          <p>顔立ちと肌に合わせたメイクを、繰り返し再現できるテクニックでお伝えします。</p>
+          <p>顔立ちと<wbr>肌に<wbr>合わせた<wbr>メイクを、<wbr>繰り返し<wbr>再現できる<wbr>テクニックで<wbr>お伝えします。</p>
         </div>
       </article>
       <article class="card learn__card">
         <div class="learn__photo"><img src="../img/photo/naito-iron.webp" alt="受講生のヘアをアイロンで整える内藤友美さん" style="object-position:42% 40%"></div>
         <div class="learn__body">
           <h3 class="learn__ttl">HAIR</h3>
-          <p>似合うヘアスタイルを提案し、家で続けやすい整え方をお伝えします。</p>
+          <p>似合う<wbr>ヘアスタイルを<wbr>提案し、<wbr>家で続けやすい<wbr>整え方を<wbr>お伝えします。</p>
         </div>
       </article>
     </div>
@@ -114,7 +116,7 @@
       <div>
         <p class="en-label">ONE-TO-ONE EXPERIENCE</p>
         <h2 class="h2"><span class="ln"><span>見て、試して、</span></span><span class="ln"><span>自分の手で覚えていく。</span></span></h2>
-        <p class="split__txt">講師のデモンストレーションでポイントを確かめたら、<strong class="em">ご自身でも実践</strong>します。</p>
+        <p class="split__txt">講師の<wbr>デモンストレーションで<wbr>ポイントを<wbr>確かめたら、<wbr><strong class="em">ご自身でも<wbr>実践</strong>します。</p>
       </div>
     </div>
   </div>
@@ -126,15 +128,15 @@
     <div class="sec-head">
       <p class="en-label">LESSON FLOW</p>
       <h2 class="h2"><span class="ln"><span>一人ひとりに合わせる、</span></span><span class="ln"><span>150分の流れ</span></span></h2>
-      <p class="lead"><strong class="em">事前メール相談</strong>をもとに、当日の悩みや希望に合わせて配分を決定します。</p>
+      <p class="lead"><strong class="em">事前メール相談</strong>をもとに、<wbr>当日の<wbr>悩みや希望に<wbr>合わせて<wbr>配分を<wbr>決定します。</p>
     </div>
     <ol class="flow__list">
-      <li class="card"><i>01</i><h3>事前メール相談</h3><p>悩みや希望を伺い、重点を考えます。</p></li>
-      <li class="card"><i>02</i><h3>当日の確認</h3><p>相談内容を踏まえ、進め方を確認します。</p></li>
-      <li class="card"><i>03</i><h3>デモと実践</h3><p>必要な領域を中心に、見て試します。</p></li>
-      <li class="card"><i>04</i><h3>振り返り</h3><p>家で続けやすい方法を確認します。</p></li>
+      <li class="card"><i>01</i><h3>事前メール相談</h3><p>悩みや希望を<wbr>伺い、<wbr>重点を考えます。</p></li>
+      <li class="card"><i>02</i><h3>当日の確認</h3><p>相談内容を<wbr>踏まえ、<wbr>進め方を<wbr>確認します。</p></li>
+      <li class="card"><i>03</i><h3>デモと実践</h3><p>必要な<wbr>領域を<wbr>中心に、<wbr>見て試します。</p></li>
+      <li class="card"><i>04</i><h3>振り返り</h3><p>家で続けやすい<wbr>方法を<wbr>確認します。</p></li>
     </ol>
-    <p class="flow__note"><span>スキンケア・メイク・ヘアの時間配分は、</span><span>ひとりひとりに合わせて決めます。</span></p>
+    <p class="flow__note"><span><span class="nw">スキンケア・メイク・ヘア</span>の<wbr>時間配分は、</span><span>ひとりひとりに<wbr>合わせて<wbr>決めます。</span></p>
   </div>
 </section>
 
@@ -144,29 +146,29 @@
     <div class="sec-head sec-head--center">
       <p class="en-label">PRICE &amp; LOCATION</p>
       <h2 class="h2"><span class="ln"><span>レッスンのご案内</span></span></h2>
-      <p class="lead">名古屋で受ける、対面のパーソナルビューティーレッスンです。</p>
+      <p class="lead">名古屋で<wbr>受ける、<wbr>対面の<wbr>パーソナルビューティーレッスンです。</p>
     </div>
     <div class="card price__card" data-rise>
       <dl class="price__list">
         <div class="price__row price__row--main"><dt>価格</dt><dd><b class="price__num">33,000</b>円（税込）</dd></div>
         <div class="price__row"><dt>形式</dt><dd>名古屋・対面　<span class="nw">久屋大通駅近くレンタルサロン</span></dd></div>
         <div class="price__row"><dt>時間</dt><dd><strong class="em">150分</strong></dd></div>
-        <div class="price__row"><dt>内容</dt><dd>事前相談をもとに個別に調整</dd></div>
+        <div class="price__row"><dt>内容</dt><dd>事前相談をもとに<wbr>個別に<wbr>調整</dd></div>
         <div class="price__row"><dt>レッスン前</dt><dd>メール相談あり</dd></div>
-        <div class="price__row"><dt>レッスン後</dt><dd>無料フォローアップメール相談1回付き</dd></div>
-        <div class="price__row"><dt>お支払い方法</dt><dd>PayPalによるクレジット決済、事前銀行振込</dd></div>
+        <div class="price__row"><dt>レッスン後</dt><dd>無料<wbr>フォローアップ<wbr>メール相談<wbr>1回付き</dd></div>
+        <div class="price__row"><dt>お支払い方法</dt><dd>PayPalによる<wbr>クレジット決済、<wbr>事前銀行振込</dd></div>
       </dl>
       <div class="price__cancel">
         <h3>キャンセル・日程変更について</h3>
         <ul>
-          <li>お支払い完了後のキャンセルは、理由の如何を問わず<strong class="em">返金いたしかねます</strong></li>
-          <li>日程変更は1回に限り承ります（事前にメールでご連絡ください）</li>
-          <li>2回目以降の日程変更はお受けいたしかねます</li>
+          <li>お支払い完了後の<wbr>キャンセルは、<wbr>理由の<wbr>如何を<wbr>問わず<wbr><strong class="em">返金いたしかねます</strong></li>
+          <li>日程変更は<wbr>1回に<wbr>限り<wbr>承ります<wbr>（事前に<wbr>メールで<wbr>ご連絡ください）</li>
+          <li>2回目以降の<wbr>日程変更は<wbr>お受けいたしかねます</li>
         </ul>
-        <p class="price__agree">お申し込みの際は、上記内容をご確認・ご了承のうえ、お手続きいただきますようお願いいたします。</p>
+        <p class="price__agree">お申し込みの際は、<wbr>上記内容を<wbr><span class="nw">ご確認・ご了承</span>のうえ、<wbr>お手続きいただきますよう<wbr>お願いいたします。</p>
       </div>
     </div>
-    <p class="note price__note">会場などの詳細はお申し込み時にご案内。</p>
+    <p class="note price__note">会場などの<wbr>詳細は<wbr>お申し込み時に<wbr>ご案内。</p>
   </div>
 </section>
 
@@ -176,7 +178,7 @@
     <div class="card after__card">
       <p class="en-label">AFTER THE LESSON</p>
       <h2 class="after__ttl"><span class="ln"><span>レッスン後の</span></span><span class="ln"><span>無料フォローアップ</span></span><span class="ln"><span>メール相談 <span class="nw"><span class="num">1</span>回付き</span></span></span></h2>
-      <p class="after__txt">家で試してみて気になったことを、レッスン後に<strong class="em">メールで1回ご相談</strong>いただけます。</p>
+      <p class="after__txt">家で<wbr>試してみて<wbr>気になったことを、<wbr>レッスン後に<wbr><strong class="em">メールで<wbr>1回ご相談</strong>いただけます。</p>
     </div>
   </div>
 </section>
@@ -190,12 +192,12 @@
     </div>
     <div class="faq__list">
       <!-- 回答文は未定。決まったら「回答文を入れる」を差し替える -->
-      <details class="card"><summary><i>Q</i><span>事前に相談できますか？</span></summary><div class="faq__a"><p class="faq__tbd">回答文を入れる</p></div></details>
-      <details class="card"><summary><i>Q</i><span>スキンケア・メイク・ヘアをすべて扱いますか？</span></summary><div class="faq__a"><p class="faq__tbd">回答文を入れる</p></div></details>
-      <details class="card"><summary><i>Q</i><span>レッスンの時間と場所は？</span></summary><div class="faq__a"><p class="faq__tbd">回答文を入れる</p></div></details>
-      <details class="card"><summary><i>Q</i><span>料金はいくらですか？</span></summary><div class="faq__a"><p class="faq__tbd">回答文を入れる</p></div></details>
-      <details class="card"><summary><i>Q</i><span>レッスン後にも質問できますか？</span></summary><div class="faq__a"><p class="faq__tbd">回答文を入れる</p></div></details>
-      <details class="card"><summary><i>Q</i><span>持ち物や日程について知りたいです。</span></summary><div class="faq__a"><p class="faq__tbd">回答文を入れる</p></div></details>
+      <details class="card"><summary><i>Q</i><span>事前に<wbr>相談できますか？</span></summary><div class="faq__a"><p class="faq__tbd">回答文を入れる</p></div></details>
+      <details class="card"><summary><i>Q</i><span><span class="nw">スキンケア・メイク・ヘア</span>を<wbr>すべて<wbr>扱いますか？</span></summary><div class="faq__a"><p class="faq__tbd">回答文を入れる</p></div></details>
+      <details class="card"><summary><i>Q</i><span>レッスンの<wbr>時間と<wbr>場所は？</span></summary><div class="faq__a"><p class="faq__tbd">回答文を入れる</p></div></details>
+      <details class="card"><summary><i>Q</i><span>料金は<wbr>いくらですか？</span></summary><div class="faq__a"><p class="faq__tbd">回答文を入れる</p></div></details>
+      <details class="card"><summary><i>Q</i><span>レッスン後にも<wbr>質問できますか？</span></summary><div class="faq__a"><p class="faq__tbd">回答文を入れる</p></div></details>
+      <details class="card"><summary><i>Q</i><span>持ち物や<wbr>日程について<wbr>知りたいです。</span></summary><div class="faq__a"><p class="faq__tbd">回答文を入れる</p></div></details>
     </div>
   </div>
 </section>
@@ -208,8 +210,8 @@
     <div class="card closing__card">
       <p class="en-label">A LITTLE TIME FOR YOURSELF</p>
       <h2 class="h2"><span class="ln"><span>今の私に必要な美容を、</span></span><span class="ln"><span>一緒に見つけませんか。</span></span></h2>
-      <p class="closing__txt">まずは<strong class="em">レッスン前のメール相談</strong>で、肌・メイク・髪についての悩みや希望をお聞かせください。ご相談内容をもとに、対面150分のレッスンを個別に組み立てます。</p>
-      <p class="closing__note">日時は相談にて決めていきます</p>
+      <p class="closing__txt">まずは<wbr><strong class="em">レッスン前の<wbr>メール相談</strong>で、<wbr><span class="nw">肌・メイク・髪</span>についての<wbr>悩みや希望を<wbr>お聞かせください。<wbr>ご相談内容をもとに、<wbr>対面150分の<wbr>レッスンを<wbr>個別に<wbr>組み立てます。</p>
+      <p class="closing__note">日時は<wbr>相談にて<wbr>決めていきます</p>
       <a href="https://ws.formzu.net/dist/S827973024/" class="btn btn--lg closing__btn" target="_blank" rel="noopener">レッスンに申し込む <span aria-hidden="true">↗</span></a>
     </div>
   </div>
@@ -220,8 +222,8 @@
 <!-- フッター -->
 <footer class="ft">
   <p class="ft__ttl">パーソナルビューティーレッスン</p>
-  <p class="ft__sub">名古屋・対面｜40代・50代からの美容レッスン</p>
-  <p class="ft__note">詳細はお申し込み時にご案内。</p>
+  <p class="ft__sub"><span class="nw">名古屋・対面</span>｜<wbr>40代・50代からの<wbr>美容レッスン</p>
+  <p class="ft__note">詳細は<wbr>お申し込み時に<wbr>ご案内。</p>
 </footer>
 
 <!-- スマホ：最初の画面のボタンが見えなくなったら、画面の下に申し込みボタンを出す -->
