@@ -176,6 +176,13 @@ ul, ol { list-style: none; }
 .hero__info li { display: flex; align-items: center; }
 .hero__info li + li::before { content: ""; width: 1px; height: 1em; margin: 0 18px; background: var(--lilac); }
 .hero__btns { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 40px; }
+/* PC：見出しは「今の私に必要な美容を知って、／もっと自分を好きになる。」の2行（1・2つ目の行を横に並べる）。
+   文字の大きさは、1行目が文字の列の幅に収まるように（1920pxで約43px）。スマホは3行のまま */
+@media (min-width: 901px) {
+  .hero__ttl { display: flex; flex-wrap: wrap; font-size: clamp(26px, calc((min(100vw, 1440px) - 2 * var(--side) - 56px) * .0355), 52px); }
+  .hero__ttl .ln:nth-child(2) { --i: 0; } /* 同じ行の2つは一緒にせり上がる */
+  .hero__ttl .ln:nth-child(3) { --i: 1; flex-basis: 100%; }
+}
 @media (max-width: 900px) {
   /* スマホ：写真が上、文字が下 */
   .hero { grid-template-columns: 1fr; min-height: 0; gap: 36px; padding: calc(var(--hh) + 16px) var(--side) var(--sec); }
@@ -200,6 +207,15 @@ ul, ol { list-style: none; }
 .concerns__list li { display: grid; grid-template-columns: 56px 1fr; align-items: baseline; padding: 24px 32px; }
 .concerns__list i { font-family: var(--f-num); font-style: normal; font-size: 26px; line-height: 1; letter-spacing: 0; color: var(--lilac-deep); }
 .concerns__list span { font-family: var(--f-head); font-weight: 600; font-size: 19px; line-height: 1.6; letter-spacing: .08em; color: var(--plum); }
+/* PC：見出しを上の中央に置き（ほかのセクションと同じ）、カードは下に3つ＋2つ（2段目は中央）。幅は1120pxいっぱい */
+@media (min-width: 901px) {
+  .concerns__in { grid-template-columns: 1fr; }
+  .concerns__head { position: static; }
+  .concerns__list { grid-template-columns: repeat(6, 1fr); }
+  .concerns__list li { grid-column: span 2; }
+  .concerns__list li:nth-child(4) { grid-column: 2 / span 2; }
+  .concerns__list span { text-wrap: balance; } /* 2行の長さをそろえる */
+}
 @media (max-width: 900px) {
   .concerns__in { grid-template-columns: 1fr; }
   .concerns__head { position: static; }
@@ -306,6 +322,15 @@ ul, ol { list-style: none; }
   .price__row dd .nw { display: block; } /* 会場名は2行目にまとめて */
   .price__agree { padding: 12px; font-size: clamp(12px, calc((100vw - 122px) / 20), 15px); } /* 白ボックスの文は1行に（390pxで約13.4px） */
 }
+/* PC：カードの幅をほかと同じ1120pxに。表は2列（形式｜場所、時間｜内容、レッスン前｜レッスン後）、価格とお支払い方法は横いっぱい。
+   キャンセル規定は、見出し・箇条書き・確認の箱をひとまとまりにしてカードの中央に */
+@media (min-width: 901px) {
+  .price__card { max-width: none; }
+  .price__list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; }
+  .price__row { grid-template-columns: 7em 1fr; }
+  .price__row--main, .price__row:last-child { grid-column: 1 / -1; }
+  .price__cancel { display: grid; justify-content: center; }
+}
 
 /* ---------- 7. レッスン後 ---------- */
 /* レッスン後：上の余白も他のセクションと同じに */
@@ -313,6 +338,7 @@ ul, ol { list-style: none; }
 .after__ttl { font-family: var(--f-head); font-weight: 600; font-size: clamp(20px, 1.9vw, 24px); line-height: 1.7; letter-spacing: .08em; color: var(--plum); }
 .after__txt { font-size: 16px; line-height: 1.95; color: var(--ink); text-align: center; }
 @media (max-width: 900px) { .after__card { grid-template-columns: 1fr; padding: 28px 22px; } }
+@media (min-width: 901px) { .after__card { max-width: none; } } /* PC：ほかと同じ1120px */
 
 /* ---------- 8. よくあるご質問（開閉） ---------- */
 .faq__list { max-width: 880px; margin: 0 auto; display: grid; gap: 12px; }
@@ -337,6 +363,8 @@ ul, ol { list-style: none; }
   .faq summary i { font-size: 19px; }
   .faq__a { padding: 0 20px 18px 54px; }
 }
+/* PC：幅をほかと同じ1120pxにし、2列に（質問の右が空きすぎないように）。開いても隣のカードは伸びない */
+@media (min-width: 901px) { .faq__list { max-width: none; grid-template-columns: 1fr 1fr; align-items: start; } }
 
 /* ---------- 9. 最後の申し込み ---------- */
 /* 写真（左）＋申込みカード（右）。写真はカードと同じ高さ、角丸24px */
@@ -348,6 +376,7 @@ ul, ol { list-style: none; }
 .closing__txt { max-width: 28em; margin: 0 auto; font-size: 17px; line-height: 2.1; color: var(--ink); text-align: center; } /* 見出し・ボタンと同じく中央に（PC・スマホとも） */
 .closing__note { margin-top: 20px; font-size: 15px; color: var(--ink-3); letter-spacing: .08em; }
 .closing__btn { margin-top: 32px; min-width: 320px; }
+@media (min-width: 901px) { .closing { padding-bottom: calc(var(--sec) * 2); } } /* PC：フッターの前もセクション間と同じ140px */
 @media (max-width: 900px) { .closing__txt { font-size: 16px; max-width: none; }
   /* スマホ：写真をカードの上に */
   .closing__in { grid-template-columns: 1fr; gap: 16px; }
