@@ -198,7 +198,7 @@
     sync();
   }
 
-  // スマホ用メニューの写真：開いている間だけ7秒ごとに切り替える。閉じたら止めて、次は1枚目から
+  // スマホ用メニューの写真：開いている間だけ5秒ごとに切り替える。閉じたら止めて、次は1枚目から
   // 動きを減らす設定の人には切り替えない（1枚目のまま）
   const menuBox = $(".sp-menu__photo");
   const menuImgs = menuBox ? $$("img", menuBox) : [];
@@ -215,8 +215,8 @@
     if (run) {
       showSlide(0, true); // 閉じてすぐ開き直したときも、1枚目から
       if (menuImgs.length > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        // 開いてすぐは1枚目をゆっくり見せ、最初の切り替えは7秒後。そのあとも7秒ごとに次へ（フェードは1.8秒）
-        slideTimer = setInterval(() => showSlide((slideIdx + 1) % menuImgs.length), 7000);
+        // 5秒ごとに次へ（フェードは2.5秒かけて、じわっと）
+        slideTimer = setInterval(() => showSlide((slideIdx + 1) % menuImgs.length), 5000);
       }
     } else {
       // 閉じるときは、写真が消えきってから（.2s）こっそり1枚目に戻す
