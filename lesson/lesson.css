@@ -64,6 +64,21 @@ ul, ol { list-style: none; }
   font-family: var(--f-head); font-weight: 600; font-size: clamp(26px, 2.6vw, 38px);
   line-height: 1.6; letter-spacing: .08em; font-feature-settings: "palt"; color: var(--plum);
 }
+/* 見出しの上のモチーフ：ラベンダーの小枝（細い線画のSVG。色は --lilac-deep。最初の画面には付けない）
+   見出しの幅を文字に合わせ、その中央に置く */
+.h2, .after__ttl { width: fit-content; }
+.sec-head--center .h2, .closing__card .h2 { margin-inline: auto; }
+.h2::before, .after__ttl::before {
+  content: ""; display: block; width: 32px; height: 14px; margin: 0 auto 14px;
+  background: var(--lilac-deep);
+  -webkit-mask: var(--sprig) center / contain no-repeat; mask: var(--sprig) center / contain no-repeat;
+}
+:root {
+  /* 細い茎（0.7px）＋根元の小さな葉の線＋穂先に向かって小さくなる花穂（2つずつ6段）＋先端のつぼみ */
+  --sprig: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 14'%3E%3Cpath d='M1.5 11.5Q13 11.5 28.5 4.5' fill='none' stroke='%23000' stroke-width='.7' stroke-linecap='round'/%3E%3Cpath d='M9.5 11.1Q12.6 12.9 15 11.6' fill='none' stroke='%23000' stroke-width='.6' stroke-linecap='round'/%3E%3Cg fill='%23000'%3E%3Cellipse cx='13.82' cy='9.05' rx='1.05' ry='.6' transform='rotate(-43.18 13.82 9.05)'/%3E%3Cellipse cx='14.18' cy='10.45' rx='1.05' ry='.6' transform='rotate(14.11 14.18 10.45)'/%3E%3Cellipse cx='16.1' cy='8.46' rx='.99' ry='.56' transform='rotate(-45.11 16.1 8.46)'/%3E%3Cellipse cx='16.49' cy='9.76' rx='.99' ry='.56' transform='rotate(12.19 16.49 9.76)'/%3E%3Cellipse cx='18.45' cy='7.77' rx='.92' ry='.53' transform='rotate(-46.91 18.45 7.77)'/%3E%3Cellipse cx='18.85' cy='8.98' rx='.92' ry='.53' transform='rotate(10.39 18.85 8.98)'/%3E%3Cellipse cx='20.86' cy='6.99' rx='.86' ry='.49' transform='rotate(-48.59 20.86 6.99)'/%3E%3Cellipse cx='21.26' cy='8.1' rx='.86' ry='.49' transform='rotate(8.71 21.26 8.1)'/%3E%3Cellipse cx='23.32' cy='6.1' rx='.8' ry='.46' transform='rotate(-50.16 23.32 6.1)'/%3E%3Cellipse cx='23.72' cy='7.12' rx='.8' ry='.46' transform='rotate(7.13 23.72 7.12)'/%3E%3Cellipse cx='25.85' cy='5.11' rx='.73' ry='.42' transform='rotate(-51.64 25.85 5.11)'/%3E%3Cellipse cx='26.24' cy='6.04' rx='.73' ry='.42' transform='rotate(5.66 26.24 6.04)'/%3E%3Cellipse cx='29.05' cy='4.25' rx='.84' ry='.42' transform='rotate(-24.3 29.05 4.25)'/%3E%3C/g%3E%3C/svg%3E");
+}
+/* 本文中の大事な言葉（申込みの判断に要るものだけ・1セクション1〜2か所）：ボルドーの太字 */
+.em { font-weight: 600; color: var(--bordeaux); }
 .lead { margin-top: 24px; font-size: 17px; line-height: 2; color: var(--ink-2); max-width: 36em; }
 .note { font-size: 14px; line-height: 1.8; color: var(--ink-3); }
 /* カード：白地・角丸24px・ライラックの細い枠線 */
