@@ -78,6 +78,10 @@ ul, ol { list-style: none; }
 /* 内容・流れ：見出しのまとまりをページの中央に。説明文はまとまりごと中央に置き、文字は左寄せ */
 .sec-head { margin-inline: auto; }
 .sec-head .lead { margin-inline: auto; }
+/* 見出しの下の短いリード文（1〜2行）は中央寄せ。3行以上になる文章（カード内・料金表・FAQ回答など）は左寄せのまま
+   内容のリード文はスマホで3行になるので、スマホだけ左寄せ */
+.sec-head .lead, .experience .split__txt { text-align: center; }
+@media (max-width: 900px) { .learn .lead { text-align: left; } }
 .h2::before, .after__ttl::before {
   content: ""; display: block; width: 32px; height: 14px; margin: 0 auto 14px;
   background: var(--lilac-deep);
@@ -183,13 +187,7 @@ ul, ol { list-style: none; }
   .hero__btns .btn { width: 100%; }
 }
 
-/* ---------- 2. はじめに ---------- */
-/* 本文が1文になったので、PCは見出しの高さの中央に並べる */
-.intro__in { display: grid; grid-template-columns: 5fr 6fr; gap: 40px 80px; align-items: center; }
-.intro__txt { font-size: 17px; line-height: 2.1; color: var(--ink); }
-@media (max-width: 900px) { .intro__in { grid-template-columns: 1fr; } .intro__txt { font-size: 16px; padding-top: 0; } }
-
-/* ---------- 3. お悩み ---------- */
+/* ---------- 2. お悩み ---------- */
 .concerns__in { display: grid; grid-template-columns: 5fr 6fr; gap: 40px 80px; align-items: start; }
 .concerns__head { position: sticky; top: calc(var(--hh) + 40px); }
 .concerns__list { display: grid; gap: 14px; }
@@ -205,7 +203,7 @@ ul, ol { list-style: none; }
   .concerns__list span { font-size: 17px; letter-spacing: .04em; }
 }
 
-/* ---------- 4. 内容 ---------- */
+/* ---------- 3. 内容 ---------- */
 .learn__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .learn__card { overflow: hidden; display: flex; flex-direction: column; }
 .learn__photo { aspect-ratio: 1 / 1; overflow: hidden; } /* 4:3 から正方形にして一回り大きく。上の角はカードの角丸24pxで切る */
@@ -220,7 +218,7 @@ ul, ol { list-style: none; }
 @media (max-width: 1000px) { .learn__grid { grid-template-columns: 1fr; gap: 20px; max-width: 560px; margin-inline: auto; } }
 @media (max-width: 900px) { .learn__body { padding: 22px 22px 28px; } .learn__ttl { font-size: 20px; } }
 
-/* ---------- 5. 写真と文字の2列（スマホは写真が上） ---------- */
+/* ---------- 4. 写真と文字の2列（スマホは写真が上） ---------- */
 .split { display: grid; grid-template-columns: 5fr 6fr; gap: 80px; align-items: center; }
 .split__photo { border-radius: 24px; overflow: hidden; isolation: isolate; }
 .split__photo img { width: 100%; height: 100%; object-fit: cover; }
@@ -240,7 +238,7 @@ ul, ol { list-style: none; }
   .split__txt { font-size: 16px; }
 }
 
-/* ---------- 6. 流れ ---------- */
+/* ---------- 5. 流れ ---------- */
 .flow__list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: none; }
 .flow__list li { position: relative; padding: 32px 28px 32px; }
 .flow__list i { display: block; font-family: var(--f-num); font-style: normal; font-size: 44px; line-height: 1; letter-spacing: 0; color: var(--lilac-deep); margin-bottom: 20px; }
@@ -272,7 +270,7 @@ ul, ol { list-style: none; }
   .flow__note { margin-top: 32px; padding: 16px 1em; font-size: 16px; letter-spacing: .04em; }
 }
 
-/* ---------- 8. 料金 ---------- */
+/* ---------- 6. 料金 ---------- */
 .price__card { max-width: 920px; margin: 0 auto; padding: 16px clamp(20px, 5vw, 64px) clamp(28px, 4vw, 48px); }
 /* 料金カードだけ淡いラベンダーの地色（ほかのカードは白のまま）。文字はプラムのままなのでコントラストは約13:1 */
 .card.price__card { background: #f1ebf7; border-color: rgba(187, 166, 208, .8); }
@@ -301,14 +299,14 @@ ul, ol { list-style: none; }
   .price__row dd .nw { display: block; } /* 会場名は2行目にまとめて */
 }
 
-/* ---------- 9. レッスン後 ---------- */
+/* ---------- 7. レッスン後 ---------- */
 .after { padding-top: 0; }
 .after__card { max-width: 920px; margin: 0 auto; padding: 36px clamp(24px, 5vw, 64px); display: grid; grid-template-columns: 1fr 1fr; gap: 16px 48px; align-items: center; }
 .after__ttl { font-family: var(--f-head); font-weight: 600; font-size: clamp(20px, 1.9vw, 24px); line-height: 1.7; letter-spacing: .08em; color: var(--plum); }
 .after__txt { font-size: 16px; line-height: 1.95; color: var(--ink); }
 @media (max-width: 900px) { .after__card { grid-template-columns: 1fr; padding: 28px 22px; } }
 
-/* ---------- 10. よくあるご質問（開閉） ---------- */
+/* ---------- 8. よくあるご質問（開閉） ---------- */
 .faq__list { max-width: 880px; margin: 0 auto; display: grid; gap: 12px; }
 .faq details { overflow: hidden; }
 .faq summary {
@@ -332,7 +330,7 @@ ul, ol { list-style: none; }
   .faq__a { padding: 0 20px 20px 54px; }
 }
 
-/* ---------- 11. 最後の申し込み ---------- */
+/* ---------- 9. 最後の申し込み ---------- */
 /* 写真（左）＋申込みカード（右）。写真はカードと同じ高さ、角丸24px */
 .closing__in { display: grid; grid-template-columns: 2fr 3fr; gap: 32px; align-items: stretch; max-width: calc(1120px + var(--side) * 2); }
 .closing__photo { position: relative; min-height: 420px; border-radius: 24px; overflow: hidden; isolation: isolate; }
@@ -427,7 +425,6 @@ body::after {
     radial-gradient(min(70vw, 900px) min(70vw, 900px) at var(--l1, 85% 15%), rgba(187, 166, 208, .16), transparent 70%),
     radial-gradient(min(60vw, 760px) min(60vw, 760px) at var(--l2, 10% 85%), rgba(240, 200, 220, .14), transparent 70%);
 }
-.intro { --l1: 88% 20%; --l2: 6% 90%; }
 .concerns { --l1: 10% 15%; --l2: 92% 85%; }
 .learn { --l1: 92% 8%; --l2: 4% 70%; }
 .experience { --l1: 8% 30%; --l2: 90% 90%; }
