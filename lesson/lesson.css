@@ -49,6 +49,8 @@ body {
 }
 /* 最終行に1〜2文字だけ残らないように（対応ブラウザのみ） */
 p, li, dd, summary { text-wrap: pretty; }
+/* 中央寄せの文で、折り返すときは句読点の後で行を分ける（span ごとに1行。入りきらない時だけ中で折る） */
+.ib { display: inline-block; }
 img { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
@@ -303,7 +305,7 @@ ul, ol { list-style: none; }
 .after { padding-top: 0; }
 .after__card { max-width: 920px; margin: 0 auto; padding: 36px clamp(24px, 5vw, 64px); display: grid; grid-template-columns: 1fr 1fr; gap: 16px 48px; align-items: center; }
 .after__ttl { font-family: var(--f-head); font-weight: 600; font-size: clamp(20px, 1.9vw, 24px); line-height: 1.7; letter-spacing: .08em; color: var(--plum); }
-.after__txt { font-size: 16px; line-height: 1.95; color: var(--ink); }
+.after__txt { font-size: 16px; line-height: 1.95; color: var(--ink); text-align: center; }
 @media (max-width: 900px) { .after__card { grid-template-columns: 1fr; padding: 28px 22px; } }
 
 /* ---------- 8. よくあるご質問（開閉） ---------- */
@@ -337,10 +339,10 @@ ul, ol { list-style: none; }
 .closing__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 88% 30%; } /* 顔が枠の左右中央に来る位置 */
 .closing__card { padding: clamp(40px, 6vw, 80px) clamp(22px, 5vw, 72px); text-align: center; }
 .closing__card .h2 { margin-bottom: 28px; }
-.closing__txt { max-width: 28em; margin: 0 auto; font-size: 17px; line-height: 2.1; color: var(--ink); text-align: center; } /* PCは見出し・ボタンと同じく中央に */
+.closing__txt { max-width: 28em; margin: 0 auto; font-size: 17px; line-height: 2.1; color: var(--ink); text-align: center; } /* 見出し・ボタンと同じく中央に（PC・スマホとも） */
 .closing__note { margin-top: 20px; font-size: 15px; color: var(--ink-3); letter-spacing: .08em; }
 .closing__btn { margin-top: 32px; min-width: 320px; }
-@media (max-width: 900px) { .closing__txt { font-size: 16px; max-width: none; text-align: left; }
+@media (max-width: 900px) { .closing__txt { font-size: 16px; max-width: none; }
   /* スマホ：写真をカードの上に */
   .closing__in { grid-template-columns: 1fr; gap: 16px; }
   .closing__photo { min-height: 0; aspect-ratio: 5 / 4; }
