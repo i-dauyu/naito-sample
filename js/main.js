@@ -198,6 +198,32 @@
     sync();
   }
 
+  // スマホ用メニューの写真：開いている間だけ4秒ごとに切り替える。閉じたら止めて、次は1枚目から
+  // 動きを減らす設定の人には切り替えない（1枚目のまま）
+  const menuBox = $(".sp-menu__photo");
+  const menuImgs = menuBox ? $$("img", menuBox) : [];
+  let slideTimer = 0, slideIdx = 0, resetTimer = 0;
+  const showSlide = (i, instant) => {
+    if (instant) menuBox.classList.add("no-fade");
+    menuImgs.forEach((img, k) => img.classList.toggle("is-on", k === i));
+    if (instant) { void menuBox.offsetWidth; menuBox.classList.remove("no-fade"); }
+    slideIdx = i;
+  };
+  const slides = run => {
+    if (!menuImgs.length) return;
+    clearInterval(slideTimer); clearTimeout(resetTimer);
+    if (run) {
+      showSlide(0, true); // 閉じてすぐ開き直したときも、1枚目から
+      if (menuImgs.length > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        // 写真が出きる（.65s + .9s）のを待ってから、4秒ごとに次へ
+        slideTimer = setInterval(() => showSlide((slideIdx + 1) % menuImgs.length), 4000);
+      }
+    } else {
+      // 閉じるときは、写真が消えきってから（.2s）こっそり1枚目に戻す
+      resetTimer = setTimeout(() => showSlide(0, true), 300);
+    }
+  };
+
   // メニュー（案A では大きなメニュー画面、それ以外はスマホ用メニュー）
   const menuBtn = $(".hd__menu");
   const bigMenu = $(".big-menu");
@@ -217,6 +243,7 @@
     menuBtn.setAttribute("aria-label", open ? "メニューを閉じる" : "メニューを開く");
     $(".sp-menu").setAttribute("aria-hidden", !(open && !isA()));
     bigMenu.setAttribute("aria-hidden", !(open && isA()));
+    slides(open && !isA());
   };
   menuBtn.addEventListener("click", () => setMenu(!/menu-open/.test(document.body.className)));
   addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });

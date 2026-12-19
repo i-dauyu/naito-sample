@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Inter:wght@300;400&family=Noto+Sans+JP:wght@400;500&family=Shippori+Mincho+B1:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261219090038">
+<link rel="stylesheet" href="css/style.css?v=20261219090955">
 </head>
 <body>
 
@@ -36,7 +36,12 @@
 
 <!-- スマホ用メニュー -->
 <div class="sp-menu" aria-hidden="true">
-  <div class="sp-menu__photo" aria-hidden="true"><img src="img/photo/naito-hair.webp" alt="" loading="lazy"></div>
+  <!-- メニューを開いている間だけ、4秒ごとにクロスフェードで切り替える（1枚目から） -->
+  <div class="sp-menu__photo" aria-hidden="true">
+    <img src="img/menu/post_Dc53iL6JYT9.webp" alt="" loading="lazy" class="is-on" style="object-position:50% 20%">
+    <img src="img/menu/lecture.webp" alt="" loading="lazy" style="object-position:50% 20%">
+    <img src="img/photo/naito-hair.webp" alt="" loading="lazy">
+  </div>
   <nav>
     <a href="#news"><i>01</i><em>News</em><span>お知らせ</span></a>
     <!-- コンセプト（いったん非表示）: <a href="#concept"><i>02</i>コンセプト</a> -->
@@ -377,6 +382,6 @@
 </footer>
 
 
-<script src="js/main.js?v=20261219090038"></script>
+<script src="js/main.js?v=20261219090955"></script>
 </body>
 </html>
