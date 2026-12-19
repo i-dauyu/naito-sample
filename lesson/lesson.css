@@ -357,15 +357,17 @@ ul, ol { list-style: none; }
   .closing__card .h2 { font-size: min(23px, 5.9vw); letter-spacing: .04em; } .closing__btn { min-width: 0; width: 100%; } }
 
 /* ---------- フッター ---------- */
-.ft { background: var(--plum); color: #f8f5fb; padding: 56px var(--side); text-align: center; }
+/* 行間は本文（2倍）より詰めて1.6倍に */
+.ft { background: var(--plum); color: #f8f5fb; padding: 48px var(--side); text-align: center; line-height: 1.6; }
 .ft__ttl { font-family: var(--f-head); font-weight: 600; font-size: 18px; letter-spacing: .14em; }
 .ft__sub { margin-top: 8px; font-size: 14px; letter-spacing: .08em; color: rgba(248, 245, 251, .85); }
 .ft__note { margin-top: 4px; font-size: 13px; color: rgba(248, 245, 251, .7); }
-/* スマホ：画面下の申し込みバー（高さ約84px＋iPhoneの下の余白）の分だけ、ページの一番下に余白をとる */
+/* スマホ：上は締めカード→フッターの文字がセクション間（88px）と同じになるよう44px。
+   下は画面下の申し込みバー（高さ約84px＋iPhoneの下の余白）の分＋20px だけとる（バーが出ても文字が隠れない） */
 @media (max-width: 900px) {
   :root { --bar-h: calc(84px + env(safe-area-inset-bottom)); }
   html { scroll-padding-bottom: calc(var(--bar-h) + 16px); }
-  .ft { padding-bottom: calc(56px + var(--bar-h)); }
+  .ft { padding-top: var(--sec); padding-bottom: calc(20px + var(--bar-h)); }
 }
 
 /* ---------- スマホ：画面下の申し込みボタン ---------- */
