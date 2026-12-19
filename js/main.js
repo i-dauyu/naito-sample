@@ -270,7 +270,40 @@
     en.target.classList.add("is-in");
     io.unobserve(en.target);
   }), { rootMargin: "0px 0px -15% 0px" });
-  $$(".reveal-photo, [data-sequence]").forEach(el => io.observe(el));
+  $$(".reveal-photo, [data-sequence], .ls__photo[data-fade]").forEach(el => io.observe(el));
+
+  // プロフィール：円が広がる中心を、写真の中の顔の位置（data-focus="横% 縦%"）に合わせる
+  // object-fit: cover と object-position から、枠の中で顔がどこに見えているかを計算する
+  const setFocus = () => $$("img[data-focus]").forEach(img => {
+    if (!img.naturalWidth) return;
+    const [fx, fy] = img.dataset.focus.split(" ").map(Number);
+    const bw = img.clientWidth, bh = img.clientHeight;
+    const k = Math.max(bw / img.naturalWidth, bh / img.naturalHeight);
+    const w = img.naturalWidth * k, h = img.naturalHeight * k;
+    const [px, py] = getComputedStyle(img).objectPosition.split(" ").map(v => parseFloat(v) / 100);
+    img.style.setProperty("--fx", ((bw - w) * px + w * fx / 100) + "px");
+    img.style.setProperty("--fy", ((bh - h) * py + h * fy / 100) + "px");
+  });
+  $$("img[data-focus]").forEach(img => img.complete ? setFocus() : img.addEventListener("load", setFocus));
+  addEventListener("resize", setFocus);
+
+  // レッスン：スクロールに合わせて、写真を枠の中でゆっくり上下に動かす（枠の高さの ±6% まで）
+  const pars = $$(".ls__photo[data-parallax]");
+  if (pars.length && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      pars.forEach(box => {
+        const r = box.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > innerHeight) return;
+        const p = (r.top + r.height / 2 - innerHeight / 2) / (innerHeight + r.height); // -0.5〜0.5
+        box.querySelector("img").style.setProperty("--py", (p * r.height * .12).toFixed(1) + "px");
+      });
+    };
+    addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    addEventListener("resize", update);
+    update();
+  }
 
   // 数字のカウントアップ
   const countIO = new IntersectionObserver(entries => entries.forEach(en => {
