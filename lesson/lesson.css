@@ -354,14 +354,16 @@ ul, ol { list-style: none; }
 /* =========================================================
    動き：「最初に見せたいところ（最初の画面）」「一番見てほしいところ（料金）」「操作への反応」だけ。
    ほかの文字・カード・写真は、最初から表示された状態（動きなし）
-   - 最初の画面：写真は下からアーチがせり上がる／見出しは1行ずつせり上がる
+   - 最初の画面：写真は1.05倍から静かに1倍へ／見出しは1行ずつせり上がる
    - 料金カード：画面に入ったら、少し遅れて下から8px上がりながら1秒で表示
    - ボタンの色の変化・FAQの開閉・スマホ下部の申込みバーは、それぞれの箇所に書いてある
    ========================================================= */
-.js [data-reveal] > * { transition: clip-path 1.2s var(--ease-r), transform 1.2s var(--ease); transform: scale(1.05); }
-.js [data-reveal].is-in > * { transform: none; }
-.js [data-reveal="arch"] > * { clip-path: inset(100% 0 0 0); }
-.js [data-reveal="arch"].is-in > * { clip-path: inset(0 0 0 0); }
+/* 最初の画面の写真：アーチの枠は最初から表示。写真だけが1.05倍から2秒かけて1倍に静かに収まる（フェードなし・跳ねない）
+   拡大の中心は講師の顔の位置（枠の中での位置。PCとスマホで枠の比率が違うので別々に） */
+.hero__photo { --zoom-origin: 82% 37%; }
+@media (max-width: 900px) { .hero__photo { --zoom-origin: 82% 32%; } }
+.js [data-reveal="zoom"] > img { transform: scale(1.05); transform-origin: var(--zoom-origin); transition: transform 2s cubic-bezier(.25, .46, .45, .94); }
+.js [data-reveal="zoom"].is-in > img { transform: none; }
 /* 最初の画面の見出し：1行ずつ、下の見えない線からせり上がる（行ごとに枠で隠して、下からすっと出す）
    1行1秒・1行目から0.12秒ずつずらす・跳ねない動き（行き過ぎずに、最後までゆっくり減速するカーブ） */
 .ln, .ln > span { display: block; }

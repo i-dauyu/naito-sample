@@ -12,9 +12,15 @@
 
   // 動かすのは、最初の画面の写真・見出しと、料金カードだけ。画面に入ったら1回だけ
   // 料金カードは画面に入った時点で始める（遅れて0.2秒後に出る。薄いまま通り過ぎないよう、入る前に待たせない）
+  // 最初の画面の写真は、読み込み終わってから縮め始める（読み込み中に動きが進んでしまわないように）
+  const start = el => {
+    const img = el.matches("[data-reveal]") && $("img", el);
+    if (img && !img.complete) { img.addEventListener("load", () => el.classList.add("is-in"), { once: true }); img.addEventListener("error", () => el.classList.add("is-in"), { once: true }); return; }
+    el.classList.add("is-in");
+  };
   const io = new IntersectionObserver(entries => entries.forEach(en => {
     if (!en.isIntersecting) return;
-    en.target.classList.add("is-in");
+    start(en.target);
     io.unobserve(en.target);
   }));
   $$("[data-reveal], [data-lines], [data-rise]").forEach(el => io.observe(el));
