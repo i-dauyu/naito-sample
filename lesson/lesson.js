@@ -25,7 +25,7 @@
   }));
   $$("[data-reveal], [data-lines], [data-rise]").forEach(el => io.observe(el));
 
-  // スマホ：最初の画面のボタンが見えなくなったら、画面の下に申し込みボタンを出す（最後の申し込み欄が見えている間は隠す）
+  // スマホ：最初の画面の情報行（名古屋｜対面｜150分｜料金）が見えなくなったら、画面の下に申し込みボタンを出す（最後の申し込み欄が見えている間は隠す）
   const bar = $(".fixed-cta");
   const barLink = $("a", bar);
   const vis = { hero: true, closing: false };
@@ -36,13 +36,13 @@
     barLink.tabIndex = show ? 0 : -1;
   };
   const barIO = new IntersectionObserver(entries => {
-    // 最初の画面のボタンは「まだ下にある（読み込み直後）」間も出さない。上へ通り過ぎてから出す
+    // 最初の画面の情報行は「まだ下にある（読み込み直後）」間も出さない。上へ通り過ぎてから出す
     entries.forEach(en => { const k = en.target.dataset.watch; vis[k] = en.isIntersecting || (k === "hero" && en.boundingClientRect.top > 0); });
     syncBar();
   });
-  $(".hero__btns").dataset.watch = "hero";
+  $(".hero__info").dataset.watch = "hero";
   $(".closing__btn").dataset.watch = "closing";
-  barIO.observe($(".hero__btns"));
+  barIO.observe($(".hero__info"));
   barIO.observe($(".closing__btn"));
 
   // 背景：淡ラベンダー〜ピンクの大きな色のかたまりが、ゆっくり混ざり合う（HPの ?bg=12 と同じ自作のWebGL）

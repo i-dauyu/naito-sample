@@ -175,11 +175,14 @@ ul, ol { list-style: none; }
 }
 .hero__info li { display: flex; align-items: center; }
 .hero__info li + li::before { content: ""; width: 1px; height: 1em; margin: 0 18px; background: var(--lilac); }
-.hero__btns { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 40px; }
+/* ボタンは置かない（申込みはヘッダー右上・スマホ下部のバー・最後の申込み欄）。情報行の上下の罫線で文字のまとまりの下端を締める */
 /* PC：見出しは「今の私に必要な美容を知って、／もっと自分を好きになる。」の2行（1・2つ目の行を横に並べる）。
-   文字の大きさは、1行目が文字の列の幅に収まるように（1920pxで約43px）。スマホは3行のまま */
+   写真は幅500pxまで（画面が低い・狭いときは小さく）、文字の列は残りの幅いっぱい。
+   見出しの大きさは、1行目が文字の列の幅に収まる最大に（1920pxで約47px）。スマホは3行のまま */
 @media (min-width: 901px) {
-  .hero__ttl { display: flex; flex-wrap: wrap; font-size: clamp(26px, calc((min(100vw, 1440px) - 2 * var(--side) - 56px) * .0355), 52px); }
+  .hero { grid-template-columns: 1fr auto; gap: 48px; }
+  .hero__photo { width: min(500px, 40vw, calc((100svh - var(--hh) - 104px) * .8)); }
+  .hero__ttl { display: flex; flex-wrap: wrap; font-size: clamp(26px, calc((min(100vw, 1440px) - 2 * var(--side) - 48px - min(500px, 40vw, calc((100svh - var(--hh) - 104px) * .8))) / 15.5), 52px); }
   .hero__ttl .ln:nth-child(2) { --i: 0; } /* 同じ行の2つは一緒にせり上がる */
   .hero__ttl .ln:nth-child(3) { --i: 1; flex-basis: 100%; }
 }
@@ -196,8 +199,6 @@ ul, ol { list-style: none; }
   /* 折り返したとき行頭に区切り線が来ないよう、料金は2行目に置く */
   .hero__info li:last-child { flex-basis: 100%; }
   .hero__info li:last-child::before { display: none; }
-  .hero__btns { flex-direction: column; gap: 12px; margin-top: 28px; }
-  .hero__btns .btn { width: 100%; }
 }
 
 /* ---------- 2. お悩み ---------- */
