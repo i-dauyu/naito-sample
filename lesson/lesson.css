@@ -86,10 +86,8 @@ ul, ol { list-style: none; }
 /* 内容・流れ：見出しのまとまりをページの中央に。説明文はまとまりごと中央に置き、文字は左寄せ */
 .sec-head { margin-inline: auto; }
 .sec-head .lead { margin-inline: auto; }
-/* 見出しの下の短いリード文（1〜2行）は中央寄せ。3行以上になる文章（カード内・料金表・FAQ回答など）は左寄せのまま
-   内容のリード文はスマホで3行になるので、スマホだけ左寄せ */
+/* 見出しの下の短いリード文（1〜2行）は中央寄せ。3行以上になる文章（カード内・料金表・FAQ回答など）は左寄せのまま */
 .sec-head .lead, .experience .split__txt { text-align: center; }
-@media (max-width: 900px) { .learn .lead { text-align: left; } }
 .h2::before, .after__ttl::before {
   content: ""; display: block; width: 32px; height: 14px; margin: 0 auto 14px;
   background: var(--lilac-deep);
@@ -362,7 +360,6 @@ ul, ol { list-style: none; }
 .ft { background: #1f101d; color: #f8f5fb; padding: 48px var(--side); text-align: center; line-height: 1.6; }
 .ft__ttl { font-family: var(--f-head); font-weight: 600; font-size: 18px; letter-spacing: .14em; }
 .ft__sub { margin-top: 8px; font-size: 14px; letter-spacing: .08em; color: rgba(248, 245, 251, .85); }
-.ft__note { margin-top: 4px; font-size: 13px; color: rgba(248, 245, 251, .7); }
 /* スマホ：上は締めカード→フッターの文字がセクション間（88px）と同じになるよう44px。
    下は画面下の申し込みバー（高さ約84px＋iPhoneの下の余白）の分＋20px だけとる（バーが出ても文字が隠れない） */
 @media (max-width: 900px) {
