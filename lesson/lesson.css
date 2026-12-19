@@ -293,6 +293,7 @@ ul, ol { list-style: none; }
 .price__cancel h3 { font-family: var(--f-head); font-weight: 600; font-size: 18px; letter-spacing: .08em; color: var(--plum); margin-bottom: 12px; }
 .price__cancel li { position: relative; padding-left: 1.2em; font-size: 16px; line-height: 1.9; color: var(--ink); }
 .price__cancel li + li { margin-top: 6px; }
+@media (max-width: 900px) { .price__br { display: block; } } /* スマホは決めた位置で2行に（PCは1行のまま） */
 .price__cancel li::before { content: ""; position: absolute; left: 2px; top: .85em; width: 5px; height: 5px; border-radius: 50%; background: var(--lilac-deep); }
 .price__agree { margin-top: 24px; padding: 16px 20px; border-radius: 16px; background: rgba(255, 255, 255, .7); /* ラベンダーの地の上なので白に */ font-size: 15px; line-height: 1.9; color: var(--ink); text-align: center; }
 .price__note { max-width: 920px; margin: 16px auto 0; }
