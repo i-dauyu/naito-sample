@@ -296,7 +296,7 @@ ul, ol { list-style: none; }
 @media (max-width: 900px) { .price__br { display: block; } } /* スマホは決めた位置で2行に（PCは1行のまま） */
 .price__cancel li::before { content: ""; position: absolute; left: 2px; top: .85em; width: 5px; height: 5px; border-radius: 50%; background: var(--lilac-deep); }
 .price__agree { margin-top: 24px; padding: 16px 20px; border-radius: 16px; background: rgba(255, 255, 255, .7); /* ラベンダーの地の上なので白に */ font-size: 15px; line-height: 1.9; color: var(--ink); text-align: center; }
-.price__note { max-width: 920px; margin: 16px auto 0; }
+.price__sub { display: block; margin-top: 4px; font-size: 14px; line-height: 1.8; color: var(--ink-3); } /* 行の中の小さい補足 */
 @media (max-width: 900px) {
   .price__row { grid-template-columns: 1fr; gap: 2px; padding: 16px 0; }
   .price__row dt { font-size: 14px; color: var(--ink-3); } /* ラベンダーの地でも読める濃さに */
