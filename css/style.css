@@ -43,8 +43,12 @@ html { scroll-behavior: auto; -webkit-text-size-adjust: 100%; overflow-x: clip; 
 body {
   margin: 0; background: var(--paper); color: var(--ink);
   font-family: var(--f-body); font-size: var(--fs-3); line-height: 1.95; letter-spacing: .04em;
-  -webkit-font-smoothing: antialiased; word-break: auto-phrase; overflow-x: hidden;
+  -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  /* 改行：単語の途中では折り返さない。折り返してよい位置は HTML の <wbr>（文節の区切り）と句読点のあとだけ。
+     Chrome だけが対応している auto-phrase ではなく、iPhone の Safari でも同じ位置で折り返す keep-all を使う */
+  word-break: keep-all; overflow-wrap: anywhere; line-break: strict;
 }
+main p, main li, main figcaption { text-wrap: pretty; } /* 対応ブラウザでは、最終行に1〜2文字だけ残る形をさらに防ぐ */
 img { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 h1, h2, h3, p, ul, ol, figure, blockquote { margin: 0; padding: 0; }
@@ -63,6 +67,8 @@ ul, ol { list-style: none; }
   font-family: var(--f-head); font-weight: 600; font-size: var(--fs-7);
   line-height: 1.5; letter-spacing: .1em; font-feature-settings: "palt";
 }
+/* 幅の狭いスマホ（390px未満）では、見出しの2行目（約11文字）が1行に収まるよう、文字をほんの少しだけ小さくする（「。」だけが次の行に落ちるのを防ぐ） */
+@media (max-width: 389px) { .h2 { font-size: min(var(--fs-7), 7.2vw); } }
 .h3 {
   font-family: var(--f-head); font-weight: 600; font-size: var(--fs-5);
   line-height: 1.6; letter-spacing: .1em; font-feature-settings: "palt";
@@ -1124,9 +1130,6 @@ img { filter: saturate(.85) brightness(1.03); }
   .hd__cta { min-height: 44px; padding: 0 16px; }
   .hd__cta:hover { background: #f1ebf7; }
 
-  /* 本文は行末までそろえて組む（文節で早めに折り返すと、行が細切れになる） */
-  main p { word-break: normal; line-break: strict; }
-  main :is(.h2, .h3, .hero__lead, .reserve__lead, .news__list p, .rs__q, .voice__q, .ls__ttl, .worry__answer) { word-break: auto-phrase; }
 
   /* 最初の画面：見出しを写真の右に出す（「私へ。」が写真の白地にかからない）。
      写真を少し縦長にして下の空きを減らし、残りはスクロールの線でつなぐ */
