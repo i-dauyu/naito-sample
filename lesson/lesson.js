@@ -46,7 +46,7 @@
   barIO.observe($(".closing__btn"));
 
   // 背景：淡ラベンダー〜ピンクの大きな色のかたまりが、ゆっくり混ざり合う（HPの ?bg=12 と同じ自作のWebGL）
-  // 動きを減らす設定の人には、1枚だけ描いて止める
+  // 速さは tt=t*.18（HPの .12 の1.5倍。色と動き方は同じ）。動きを減らす設定の人には、1枚だけ描いて止める
   const fx = document.createElement("div");
   fx.id = "bg-fx"; fx.setAttribute("aria-hidden", "true");
   document.body.prepend(fx);
@@ -56,7 +56,7 @@
   const vs = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
   const fs = `precision mediump float;uniform vec2 r;uniform float t;
     vec3 blob(vec2 uv,vec2 c,vec3 col,float s){float d=length(uv-c);return col*exp(-d*d/s);}
-    void main(){vec2 uv=gl_FragCoord.xy/r;uv.x*=r.x/r.y;float a=r.x/r.y;float tt=t*.12;
+    void main(){vec2 uv=gl_FragCoord.xy/r;uv.x*=r.x/r.y;float a=r.x/r.y;float tt=t*.18;
       vec3 base=vec3(.982,.972,.962);
       vec2 p1=vec2(a*(.25+.18*sin(tt*.9)),.7+.15*cos(tt*.7));
       vec2 p2=vec2(a*(.75+.15*cos(tt*.6)),.3+.18*sin(tt*.8));
