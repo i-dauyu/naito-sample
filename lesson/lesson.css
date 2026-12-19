@@ -179,8 +179,9 @@ ul, ol { list-style: none; }
 }
 
 /* ---------- 2. はじめに ---------- */
-.intro__in { display: grid; grid-template-columns: 5fr 6fr; gap: 40px 80px; align-items: start; }
-.intro__txt { font-size: 17px; line-height: 2.1; color: var(--ink); padding-top: 8px; }
+/* 本文が1文になったので、PCは見出しの高さの中央に並べる */
+.intro__in { display: grid; grid-template-columns: 5fr 6fr; gap: 40px 80px; align-items: center; }
+.intro__txt { font-size: 17px; line-height: 2.1; color: var(--ink); }
 @media (max-width: 900px) { .intro__in { grid-template-columns: 1fr; } .intro__txt { font-size: 16px; padding-top: 0; } }
 
 /* ---------- 3. お悩み ---------- */
@@ -226,9 +227,6 @@ ul, ol { list-style: none; }
 .experience .split { grid-template-columns: 1fr 1fr; }
 .experience__photo { width: min(100%, 560px); aspect-ratio: 4 / 3.4; justify-self: end; }
 .experience__photo img { object-position: 50% 100%; scale: 1.3; transform-origin: 45% 100%; } /* 下端を基準に拡大して、上の空いた壁を減らす（手は元の写真の下端で切れている） */
-.points { margin-top: 32px; border-top: 1px solid var(--line); }
-.points li { position: relative; padding: 14px 0 14px 26px; border-bottom: 1px solid var(--line); font-size: 16px; line-height: 1.8; color: var(--ink); }
-.points li::before { content: ""; position: absolute; left: 4px; top: calc(14px + .9em - 4px); width: 7px; height: 7px; rotate: 45deg; background: var(--lilac); }
 @media (max-width: 900px) {
   .split { grid-template-columns: 1fr; gap: 32px; }
   .experience .split { grid-template-columns: 1fr; }
