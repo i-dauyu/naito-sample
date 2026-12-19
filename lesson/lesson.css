@@ -304,6 +304,7 @@ ul, ol { list-style: none; }
   .price__row--main { padding: 0 0 18px; }
   .price__row--main dt { align-self: start; }
   .price__row dd .nw { display: block; } /* 会場名は2行目にまとめて */
+  .price__agree { padding: 12px; font-size: clamp(12px, calc((100vw - 122px) / 20), 15px); } /* 白ボックスの文は1行に（390pxで約13.4px） */
 }
 
 /* ---------- 7. レッスン後 ---------- */
