@@ -338,21 +338,17 @@ ul, ol { list-style: none; }
 }
 
 /* =========================================================
-   動き：写真の出方はセクションごとに変える。速さは0.8〜1.2秒、ゆっくり上品に
-   最初の画面：下からアーチがせり上がる／内容：斜めの幕が開く／
-   対面のレッスン：顔のあたりから円が広がる／個別設計：真ん中から左右に開く
+   動き：「最初に見せたいところ（最初の画面）」「一番見てほしいところ（料金）」「操作への反応」だけ。
+   ほかの文字・カード・写真は、最初から表示された状態（動きなし）
+   - 最初の画面：写真は下からアーチがせり上がる／見出しは1行ずつせり上がる
+   - 料金カード：画面に入ったら、少し遅れて下から8px上がりながら1秒で表示
+   - ボタンの色の変化・FAQの開閉・スマホ下部の申込みバーは、それぞれの箇所に書いてある
    ========================================================= */
-.js [data-reveal] > * { transition: clip-path 1.2s var(--ease-r) var(--d, 0s), transform 1.2s var(--ease) var(--d, 0s); transform: scale(1.05); }
+.js [data-reveal] > * { transition: clip-path 1.2s var(--ease-r), transform 1.2s var(--ease); transform: scale(1.05); }
 .js [data-reveal].is-in > * { transform: none; }
 .js [data-reveal="arch"] > * { clip-path: inset(100% 0 0 0); }
 .js [data-reveal="arch"].is-in > * { clip-path: inset(0 0 0 0); }
-.js [data-reveal="diag"] > * { clip-path: polygon(0 0, 0 0, -40% 100%, 0 100%); }
-.js [data-reveal="diag"].is-in > * { clip-path: polygon(0 0, 140% 0, 100% 100%, 0 100%); }
-.js [data-reveal="circle"] > * { clip-path: circle(0% at 40% 62%); }  /* 講師の顔のあたりから */
-.js [data-reveal="circle"].is-in > * { clip-path: circle(150% at 40% 62%); }
-.js [data-reveal="open"] > * { clip-path: inset(0 50% 0 50%); }
-.js [data-reveal="open"].is-in > * { clip-path: inset(0 0 0 0); }
-/* 見出し：1行ずつ、下の見えない線からせり上がる（行ごとに枠で隠して、下からすっと出す）
+/* 最初の画面の見出し：1行ずつ、下の見えない線からせり上がる（行ごとに枠で隠して、下からすっと出す）
    1行1秒・1行目から0.12秒ずつずらす・跳ねない動き（行き過ぎずに、最後までゆっくり減速するカーブ） */
 .ln, .ln > span { display: block; }
 .ln:nth-child(2) { --i: 1; }
@@ -361,17 +357,13 @@ ul, ol { list-style: none; }
 .js [data-lines] .ln { overflow: hidden; padding-bottom: .06em; margin-bottom: -.06em; } /* 字の下端が枠で欠けないよう少しだけ余裕を */
 .js [data-lines] .ln > span { transform: translateY(105%); transition: transform 1s cubic-bezier(.3, .7, .25, 1) calc(var(--d, 0s) + var(--i, 0) * .12s); }
 .js [data-lines].is-in .ln > span { transform: none; }
-/* 英字ラベル：字間が少し広い状態から、通常の字間に戻りながら1秒で現れる（いまは非表示。出すときもこの動き） */
-.js .en-label { opacity: 0; letter-spacing: .55em; transition: opacity 1s var(--ease) var(--d, 0s), letter-spacing 1s var(--ease) var(--d, 0s); }
-.js .en-label.is-in { opacity: 1; letter-spacing: .3em; }
-/* 文字・カード：下から少しだけ上がりながら、1秒でふわっと */
-.js [data-fade] { opacity: 0; transform: translateY(14px); transition: opacity 1s var(--ease) var(--d, 0s), transform 1s var(--ease) var(--d, 0s); }
-.js [data-fade].is-in { opacity: 1; transform: none; }
+/* 料金カード：ほかが静かな中で、ここだけ少し遅れて（0.2秒）下から8px上がりながら1秒で表示 */
+.js [data-rise] { opacity: 0; transform: translateY(8px); transition: opacity 1s var(--ease) .2s, transform 1s var(--ease) .2s; }
+.js [data-rise].is-in { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .js [data-reveal] > *, .js [data-fade], .js [data-lines] .ln > span, .js .en-label { clip-path: none !important; transform: none !important; opacity: 1 !important; }
-  .js .en-label { letter-spacing: .3em !important; }
+  .js [data-reveal] > *, .js [data-rise], .js [data-lines] .ln > span { clip-path: none !important; transform: none !important; opacity: 1 !important; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 

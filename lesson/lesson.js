@@ -10,13 +10,14 @@
   const onScroll = () => header.classList.toggle("is-solid", scrollY > 40);
   onScroll(); addEventListener("scroll", onScroll, { passive: true });
 
-  // 写真・文字：画面に入ったら1回だけ動かす
+  // 動かすのは、最初の画面の写真・見出しと、料金カードだけ。画面に入ったら1回だけ
+  // 料金カードは画面に入った時点で始める（遅れて0.2秒後に出る。薄いまま通り過ぎないよう、入る前に待たせない）
   const io = new IntersectionObserver(entries => entries.forEach(en => {
     if (!en.isIntersecting) return;
     en.target.classList.add("is-in");
     io.unobserve(en.target);
-  }), { rootMargin: "0px 0px 15% 0px" }); // 画面に入る少し手前で始める（速くスクロールしても、空の箱や薄い文字のまま通り過ぎないように）
-  $$("[data-reveal], [data-fade], [data-lines], .en-label").forEach(el => io.observe(el));
+  }));
+  $$("[data-reveal], [data-lines], [data-rise]").forEach(el => io.observe(el));
 
   // スマホ：最初の画面のボタンが見えなくなったら、画面の下に申し込みボタンを出す（最後の申し込み欄が見えている間は隠す）
   const bar = $(".fixed-cta");
