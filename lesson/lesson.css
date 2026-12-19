@@ -182,12 +182,12 @@ ul, ol { list-style: none; }
 /* ---------- 4. 内容 ---------- */
 .learn__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .learn__card { overflow: hidden; display: flex; flex-direction: column; }
-.learn__photo { aspect-ratio: 4 / 3; overflow: hidden; } /* 上の角はカードの角丸24pxで切る */
+.learn__photo { aspect-ratio: 1 / 1; overflow: hidden; } /* 4:3 から正方形にして一回り大きく。上の角はカードの角丸24pxで切る */
 .hero__photo img, .learn__photo img { width: 100%; height: 100%; object-fit: cover; }
 /* MAKEUP：被写体が右下に小さく見えるので、右端・やや下を基準に1.15倍にして壁を減らす（顔・リップ・机の上の手が入る範囲） */
 .learn__img--makeup { object-position: 100% 50%; scale: 1.15; transform-origin: 100% 60%; }
 /* 写真の枠：読み込み中・出てくる途中も空の箱に見えないよう、淡いラベンダーを敷く */
-.hero__photo, .learn__photo, .split__photo { background: #ece4f3; }
+.hero__photo, .learn__photo, .split__photo, .closing__photo { background: #ece4f3; }
 .learn__body { padding: 28px 32px 36px; }
 .learn__ttl { font-family: var(--f-en); font-weight: 400; font-size: 22px; letter-spacing: .24em; line-height: 1.4; color: var(--plum); margin-bottom: 14px; }
 .learn__body p { font-size: 16px; line-height: 1.95; color: var(--ink-2); }
@@ -204,7 +204,9 @@ ul, ol { list-style: none; }
 .split__txt { font-size: 17px; line-height: 2.1; color: var(--ink); }
 .split__txt + .split__txt { margin-top: 16px; }
 /* 元の写真は顔が下寄りなので、下を基準に横長に切り取る（元画像は 360×380 と小さいので、大きくしすぎない） */
-.experience__photo { width: min(100%, 460px); aspect-ratio: 4 / 3.4; justify-self: end; }
+/* 写真を一回り大きく：写真と文字の列を半々にして、写真の幅を 460px → 最大560px に */
+.experience .split { grid-template-columns: 1fr 1fr; }
+.experience__photo { width: min(100%, 560px); aspect-ratio: 4 / 3.4; justify-self: end; }
 .experience__photo img { object-position: 50% 100%; scale: 1.3; transform-origin: 45% 100%; } /* 下端を基準に拡大して、上の空いた壁を減らす（手は元の写真の下端で切れている） */
 .personal__photo { aspect-ratio: 5 / 4; }
 .points { margin-top: 32px; border-top: 1px solid var(--line); }
@@ -213,7 +215,9 @@ ul, ol { list-style: none; }
 @media (max-width: 900px) {
   .split, .split--rev { grid-template-columns: 1fr; gap: 32px; }
   .split--rev .split__photo { order: 0; }
-  .experience__photo { justify-self: center; width: 100%; max-width: 440px; }
+  .experience .split { grid-template-columns: 1fr; }
+  /* スマホは左右の余白に少しはみ出させて一回り大きく */
+  .experience__photo { justify-self: center; width: calc(100% + 20px); max-width: 480px; margin-inline: -10px; }
   .split__txt { font-size: 16px; }
 }
 
@@ -247,6 +251,8 @@ ul, ol { list-style: none; }
 
 /* ---------- 8. 料金 ---------- */
 .price__card { max-width: 920px; margin: 0 auto; padding: 16px clamp(20px, 5vw, 64px) clamp(28px, 4vw, 48px); }
+/* 料金カードだけ淡いラベンダーの地色（ほかのカードは白のまま）。文字はプラムのままなのでコントラストは約13:1 */
+.card.price__card { background: #f1ebf7; border-color: rgba(187, 166, 208, .8); }
 .price__row { display: grid; grid-template-columns: 9em 1fr; gap: 8px 24px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--line); }
 .price__row dt { font-family: var(--f-head); font-weight: 600; font-size: 16px; letter-spacing: .1em; color: var(--plum); }
 .price__row dd { font-size: 17px; line-height: 1.8; color: var(--ink); }
@@ -261,11 +267,11 @@ ul, ol { list-style: none; }
 .price__cancel li { position: relative; padding-left: 1.2em; font-size: 16px; line-height: 1.9; color: var(--ink); }
 .price__cancel li + li { margin-top: 6px; }
 .price__cancel li::before { content: ""; position: absolute; left: 2px; top: .85em; width: 5px; height: 5px; border-radius: 50%; background: var(--lilac-deep); }
-.price__agree { margin-top: 24px; padding: 16px 20px; border-radius: 16px; background: rgba(240, 235, 245, .7); font-size: 15px; line-height: 1.9; color: var(--ink); }
+.price__agree { margin-top: 24px; padding: 16px 20px; border-radius: 16px; background: rgba(255, 255, 255, .7); /* ラベンダーの地の上なので白に */ font-size: 15px; line-height: 1.9; color: var(--ink); }
 .price__note { max-width: 920px; margin: 16px auto 0; }
 @media (max-width: 900px) {
   .price__row { grid-template-columns: 1fr; gap: 2px; padding: 16px 0; }
-  .price__row dt { font-size: 14px; color: var(--lilac-deep); }
+  .price__row dt { font-size: 14px; color: var(--ink-3); } /* ラベンダーの地でも読める濃さに */
   .price__row dd { font-size: 16px; }
   .price__row--main { padding: 20px 0 18px; }
   .price__row--main dt { align-self: start; }
@@ -303,12 +309,20 @@ ul, ol { list-style: none; }
 }
 
 /* ---------- 11. 最後の申し込み ---------- */
-.closing__card { max-width: 920px; margin: 0 auto; padding: clamp(40px, 6vw, 80px) clamp(22px, 6vw, 80px); text-align: center; }
+/* 写真（左）＋申込みカード（右）。写真はカードと同じ高さ、角丸24px */
+.closing__in { display: grid; grid-template-columns: 2fr 3fr; gap: 32px; align-items: stretch; max-width: calc(1120px + var(--side) * 2); }
+.closing__photo { position: relative; min-height: 420px; border-radius: 24px; overflow: hidden; isolation: isolate; }
+.closing__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 88% 30%; } /* 顔が枠の左右中央に来る位置 */
+.closing__card { padding: clamp(40px, 6vw, 80px) clamp(22px, 5vw, 72px); text-align: center; }
 .closing__card .h2 { margin-bottom: 28px; }
 .closing__txt { max-width: 28em; margin: 0 auto; font-size: 17px; line-height: 2.1; color: var(--ink); text-align: center; } /* PCは見出し・ボタンと同じく中央に */
 .closing__note { margin-top: 20px; font-size: 15px; color: var(--ink-3); letter-spacing: .08em; }
 .closing__btn { margin-top: 32px; min-width: 320px; }
 @media (max-width: 900px) { .closing__txt { font-size: 16px; max-width: none; text-align: left; }
+  /* スマホ：写真をカードの上に */
+  .closing__in { grid-template-columns: 1fr; gap: 16px; }
+  .closing__photo { min-height: 0; aspect-ratio: 5 / 4; }
+  .closing__photo img { object-position: 92% 30%; }
   /* カードの内側は幅が狭いので、見出しの各行（「今の私に必要な美容を、」）が途中で折り返さない大きさに */
   .closing__card .h2 { font-size: min(23px, 5.9vw); letter-spacing: .04em; } .closing__btn { min-width: 0; width: 100%; } }
 
