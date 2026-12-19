@@ -66,8 +66,13 @@ ul, ol { list-style: none; }
 }
 /* 見出しの上のモチーフ：ラベンダーの小枝（細い線画のSVG。色は --lilac-deep。最初の画面には付けない）
    見出しの幅を文字に合わせ、その中央に置く */
-.h2, .after__ttl { width: fit-content; }
-.sec-head--center .h2, .closing__card .h2 { margin-inline: auto; }
+/* 見出しの揃え：ヒーロー以外は全セクション中央寄せ（英字ラベル＋日本語見出し）。本文・カード内の文字は左寄せのまま
+   2列の所（はじめに・お悩み・写真と文字・レッスン後）は、その列の中で中央に */
+.h2, .after__ttl { width: fit-content; margin-inline: auto; text-align: center; }
+.en-label { text-align: center; }
+/* 内容・流れ：見出しのまとまりをページの中央に。説明文はまとまりごと中央に置き、文字は左寄せ */
+.sec-head { margin-inline: auto; }
+.sec-head .lead { margin-inline: auto; }
 .h2::before, .after__ttl::before {
   content: ""; display: block; width: 32px; height: 14px; margin: 0 auto 14px;
   background: var(--lilac-deep);
