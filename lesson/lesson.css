@@ -25,7 +25,9 @@
   --f-head: "Num", "Shippori Mincho B1", serif;
   --f-en: "Marcellus", serif;
   --f-num: "Num", "Shippori Mincho B1", serif;
-  --f-body: "Num", "Noto Sans JP", sans-serif;
+  /* 本文の数字（価格・時間・回数など）は Bodoni にせず Noto Sans JP のまま：「33,000」が「33.000」、「1回」が「I回」に見えないように */
+  --f-body: "Noto Sans JP", sans-serif;
+  --f-data: "Noto Sans JP", sans-serif;
 
   --side: clamp(20px, 5vw, 80px);
   --hh: 76px;
@@ -182,6 +184,10 @@ ul, ol { list-style: none; }
 .learn__card { overflow: hidden; display: flex; flex-direction: column; }
 .learn__photo { aspect-ratio: 4 / 3; overflow: hidden; } /* 上の角はカードの角丸24pxで切る */
 .hero__photo img, .learn__photo img { width: 100%; height: 100%; object-fit: cover; }
+/* MAKEUP：被写体が右下に小さく見えるので、右端・やや下を基準に1.15倍にして壁を減らす（顔・リップ・机の上の手が入る範囲） */
+.learn__img--makeup { object-position: 100% 50%; scale: 1.15; transform-origin: 100% 60%; }
+/* 写真の枠：読み込み中・出てくる途中も空の箱に見えないよう、淡いラベンダーを敷く */
+.hero__photo, .learn__photo, .split__photo { background: #ece4f3; }
 .learn__body { padding: 28px 32px 36px; }
 .learn__ttl { font-family: var(--f-en); font-weight: 400; font-size: 22px; letter-spacing: .24em; line-height: 1.4; color: var(--plum); margin-bottom: 14px; }
 .learn__body p { font-size: 16px; line-height: 1.95; color: var(--ink-2); }
@@ -199,7 +205,7 @@ ul, ol { list-style: none; }
 .split__txt + .split__txt { margin-top: 16px; }
 /* 元の写真は顔が下寄りなので、下を基準に横長に切り取る（元画像は 360×380 と小さいので、大きくしすぎない） */
 .experience__photo { width: min(100%, 460px); aspect-ratio: 4 / 3.4; justify-self: end; }
-.experience__photo img { object-position: 50% 100%; }
+.experience__photo img { object-position: 50% 100%; scale: 1.3; transform-origin: 45% 100%; } /* 下端を基準に拡大して、上の空いた壁を減らす（手は元の写真の下端で切れている） */
 .personal__photo { aspect-ratio: 5 / 4; }
 .points { margin-top: 32px; border-top: 1px solid var(--line); }
 .points li { position: relative; padding: 14px 0 14px 26px; border-bottom: 1px solid var(--line); font-size: 16px; line-height: 1.8; color: var(--ink); }
@@ -247,7 +253,9 @@ ul, ol { list-style: none; }
 .price__row--main { padding: 28px 0 24px; }
 .price__row--main dt { align-self: center; }
 .price__row--main dd { font-size: 18px; }
-.price__num { font-family: var(--f-num); font-weight: 400; font-size: clamp(44px, 5vw, 60px); line-height: 1; letter-spacing: .02em; margin-right: 6px; color: var(--plum); }
+.price__num { font-family: var(--f-data); font-weight: 400; font-size: clamp(40px, 4.4vw, 54px); line-height: 1; letter-spacing: .02em; margin-right: 6px; color: var(--plum); font-variant-numeric: lining-nums; }
+/* 見出しの中の回数（「1回付き」の 1）だけ、はっきり読める数字に */
+.num { font-family: var(--f-data); font-weight: 500; }
 .price__cancel { margin-top: 36px; }
 .price__cancel h3 { font-family: var(--f-head); font-weight: 600; font-size: 18px; letter-spacing: .08em; color: var(--plum); margin-bottom: 12px; }
 .price__cancel li { position: relative; padding-left: 1.2em; font-size: 16px; line-height: 1.9; color: var(--ink); }
@@ -297,10 +305,10 @@ ul, ol { list-style: none; }
 /* ---------- 11. 最後の申し込み ---------- */
 .closing__card { max-width: 920px; margin: 0 auto; padding: clamp(40px, 6vw, 80px) clamp(22px, 6vw, 80px); text-align: center; }
 .closing__card .h2 { margin-bottom: 28px; }
-.closing__txt { max-width: 34em; margin: 0 auto; font-size: 17px; line-height: 2.1; color: var(--ink); text-align: left; }
+.closing__txt { max-width: 28em; margin: 0 auto; font-size: 17px; line-height: 2.1; color: var(--ink); text-align: center; } /* PCは見出し・ボタンと同じく中央に */
 .closing__note { margin-top: 20px; font-size: 15px; color: var(--ink-3); letter-spacing: .08em; }
 .closing__btn { margin-top: 32px; min-width: 320px; }
-@media (max-width: 900px) { .closing__txt { font-size: 16px; } .closing__btn { min-width: 0; width: 100%; } }
+@media (max-width: 900px) { .closing__txt { font-size: 16px; max-width: none; text-align: left; } .closing__btn { min-width: 0; width: 100%; } }
 
 /* ---------- フッター ---------- */
 .ft { background: var(--plum); color: #f8f5fb; padding: 56px var(--side); text-align: center; }
@@ -338,8 +346,8 @@ ul, ol { list-style: none; }
 .js [data-reveal="arch"].is-in > * { clip-path: inset(0 0 0 0); }
 .js [data-reveal="diag"] > * { clip-path: polygon(0 0, 0 0, -40% 100%, 0 100%); }
 .js [data-reveal="diag"].is-in > * { clip-path: polygon(0 0, 140% 0, 100% 100%, 0 100%); }
-.js [data-reveal="circle"] > * { clip-path: circle(0% at 45% 62%); }  /* 講師の顔のあたりから */
-.js [data-reveal="circle"].is-in > * { clip-path: circle(150% at 45% 62%); }
+.js [data-reveal="circle"] > * { clip-path: circle(0% at 40% 62%); }  /* 講師の顔のあたりから */
+.js [data-reveal="circle"].is-in > * { clip-path: circle(150% at 40% 62%); }
 .js [data-reveal="open"] > * { clip-path: inset(0 50% 0 50%); }
 .js [data-reveal="open"].is-in > * { clip-path: inset(0 0 0 0); }
 /* 文字・カード：下から少しだけ上がりながら、1秒でふわっと */

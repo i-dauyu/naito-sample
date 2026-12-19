@@ -15,7 +15,7 @@
     if (!en.isIntersecting) return;
     en.target.classList.add("is-in");
     io.unobserve(en.target);
-  }), { rootMargin: "0px 0px -10% 0px" });
+  }), { rootMargin: "0px 0px 8% 0px" }); // 画面に入る少し手前で始める（速くスクロールしても空の箱が見えないように）
   $$("[data-reveal], [data-fade]").forEach(el => io.observe(el));
 
   // スマホ：最初の画面のボタンが見えなくなったら、画面の下に申し込みボタンを出す（最後の申し込み欄が見えている間は隠す）
