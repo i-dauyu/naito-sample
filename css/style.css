@@ -670,11 +670,11 @@ body.menu-open .sp-menu nav a:nth-child(4) > * { transition-delay: .59s; }
 .js .reveal-photo[data-dir="diag-r"].is-in img { clip-path: polygon(100% 0, -40% 0, 0 100%, 100% 100%); }
 .js .reveal-photo[data-dir="diag-t"] img { clip-path: polygon(0 0, 100% 0, 100% 0, 0 -30%); }          /* 上から下へ（斜め） */
 .js .reveal-photo[data-dir="diag-t"].is-in img { clip-path: polygon(0 0, 100% 0, 100% 130%, 0 100%); }
-/* 円：中心は顔の位置（--fx / --fy は JS で写真の見え方から計算） */
-.js .reveal-photo[data-dir="circle"] img { clip-path: circle(0% at var(--fx, 50%) var(--fy, 30%)); }
+/* 円：写真の中心から広がる */
+.js .reveal-photo[data-dir="circle"] img { clip-path: circle(0% at 50% 50%); }
 /* プロフィールだけ、円がゆっくり広がるよう1.8秒に（動き方のカーブはほかの写真と同じ） */
 .js .reveal-photo[data-dir="circle"] img { transition-duration: 1.8s, 1.8s; }
-.js .reveal-photo[data-dir="circle"].is-in img { clip-path: circle(150% at var(--fx, 50%) var(--fy, 30%)); }
+.js .reveal-photo[data-dir="circle"].is-in img { clip-path: circle(150% at 50% 50%); }
 .js .reveal-photo[data-dir="zoom"] img { transform: scale(1.1); }
 /* レッスン：フェードで出て、写真は枠より少し大きくして、スクロールに合わせて上下にゆっくり動かす（--py は JS） */
 .ls__photo[data-parallax] { position: relative; }
