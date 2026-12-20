@@ -194,12 +194,13 @@ ul, ol { list-style: none; }
   .hero__copy { grid-row: 2; }
   .hero__ttl { font-size: clamp(23px, 6.7vw, 36px); letter-spacing: .04em; }
   .hero__sub { margin-top: 20px; font-size: 16px; letter-spacing: .08em; }
-  .hero__info { margin-top: 20px; font-size: 16px; }
-  .hero__info li + li::before { margin: 0 12px; }
-  /* 折り返したとき行頭に区切り線が来ないよう、料金は2行目に置く */
-  .hero__info li:last-child { flex-basis: 100%; }
-  .hero__info li:last-child::before { display: none; }
+  .hero__info { margin-top: 20px; font-size: 16px; letter-spacing: .04em; } /* 1行に収める（390pxで約327px／幅350px） */
+  .hero__info li + li::before { margin: 0 10px; }
 }
+/* 375px未満（小さめのスマホ）も1行に収まるよう、少しだけ小さく */
+@media (max-width: 374px) { .hero__info { font-size: 15px; } .hero__info li + li::before { margin: 0 8px; } }
+/* 340px以下は入りきらないので、折り返したとき行頭に区切り線が来ないよう料金を2行目に */
+@media (max-width: 340px) { .hero__info li:last-child { flex-basis: 100%; } .hero__info li:last-child::before { display: none; } }
 
 /* ---------- 2. お悩み ---------- */
 .concerns__in { display: grid; grid-template-columns: 5fr 6fr; gap: var(--gap-content) 80px; align-items: start; }
